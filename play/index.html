@@ -40,6 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://sv15.hdradios.net">
+  <link rel="preconnect" href="https://api.open-meteo.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
@@ -108,8 +109,8 @@
       color-scheme: dark;
       --bg-0: #060b14;
       --bg-1: #0a1322;
-      --surface: rgba(19, 31, 50, .86);
-      --surface-2: rgba(255, 255, 255, .05);
+      --surface: rgba(19, 31, 50, .84);
+      --surface-2: rgba(255, 255, 255, .055);
       --line: rgba(255, 255, 255, .09);
       --line-strong: rgba(255, 255, 255, .18);
       --text: #eaf1fb;
@@ -119,23 +120,21 @@
       --brand-2: #1d5fd1;
       --brand-soft: rgba(47, 122, 232, .16);
       --live: #22c55e;
-      --radius: 26px;
+      --radius: 22px;
       --font: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    html {
+    html,
+    body {
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: clamp(14px, 3vw, 28px);
-      padding-bottom: max(clamp(14px, 3vw, 28px), env(safe-area-inset-bottom));
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: clamp(8px, 1.6vw, 18px);
       font-family: var(--font);
       color: var(--text);
       background:
@@ -160,31 +159,33 @@
       z-index: 0;
     }
 
-    .app,
-    .info {
+    .shell {
       position: relative;
       z-index: 1;
-      width: min(430px, 100%);
+      width: min(960px, 100%);
+      display: grid;
+      gap: clamp(7px, 1.2vh, 14px);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, auto) auto;
     }
 
-    /* ---------- cartão do player ---------- */
-    .app {
-      background: linear-gradient(180deg, rgba(23, 37, 59, .94), rgba(10, 18, 31, .97));
+    /* ---------- cartões ---------- */
+    .card {
+      background: linear-gradient(180deg, rgba(23, 37, 59, .92), rgba(10, 18, 31, .96));
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px 20px 18px;
       box-shadow:
         0 40px 90px -46px rgba(0, 0, 0, .95),
         0 0 0 1px rgba(255, 255, 255, .03) inset,
         0 1px 0 rgba(255, 255, 255, .07) inset;
       backdrop-filter: blur(14px);
-      animation: rise .5s cubic-bezier(.2, .8, .3, 1) both;
+      animation: rise .45s cubic-bezier(.2, .8, .3, 1) both;
     }
 
     @keyframes rise {
       from {
         opacity: 0;
-        transform: translateY(14px) scale(.985);
+        transform: translateY(12px) scale(.99);
       }
       to {
         opacity: 1;
@@ -192,23 +193,32 @@
       }
     }
 
+    /* ---------- player ---------- */
+    .player {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(5px, 1vh, 12px);
+      padding: clamp(10px, 1.8vh, 20px);
+      min-height: 0;
+    }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
     }
 
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
       object-fit: cover;
       box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .9);
     }
 
     .brand-name {
-      font-size: 1rem;
+      font-size: .95rem;
       font-weight: 800;
       letter-spacing: -.01em;
       line-height: 1.15;
@@ -216,7 +226,7 @@
 
     .brand-sub {
       display: block;
-      font-size: .74rem;
+      font-size: .7rem;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: .06em;
@@ -233,7 +243,7 @@
       border: 1px solid rgba(34, 197, 94, .35);
       background: rgba(34, 197, 94, .12);
       color: #86efac;
-      font-size: .68rem;
+      font-size: .66rem;
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
@@ -253,9 +263,11 @@
       0% {
         box-shadow: 0 0 0 0 rgba(34, 197, 94, .65);
       }
+
       70% {
         box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
       }
+
       100% {
         box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
       }
@@ -264,9 +276,9 @@
     /* ---------- capa ---------- */
     .art-wrap {
       position: relative;
-      width: 172px;
-      height: 172px;
-      margin: 6px auto 18px;
+      width: clamp(78px, 16vh, 172px);
+      aspect-ratio: 1;
+      margin: 0 auto;
       display: grid;
       place-items: center;
     }
@@ -274,11 +286,11 @@
     .art-wrap::before {
       content: "";
       position: absolute;
-      inset: -12px;
-      border-radius: 38px;
+      inset: -10px;
+      border-radius: 34px;
       background: conic-gradient(from 0deg, rgba(47, 122, 232, .9), rgba(34, 197, 94, .55), rgba(47, 122, 232, .1), rgba(47, 122, 232, .9));
-      opacity: .35;
-      filter: blur(16px);
+      opacity: .32;
+      filter: blur(14px);
       transition: opacity .35s ease;
     }
 
@@ -297,7 +309,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 28px;
+      border-radius: 24px;
       object-fit: cover;
       border: 1px solid rgba(255, 255, 255, .16);
       box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .95);
@@ -310,10 +322,12 @@
     }
 
     @keyframes breathe {
+
       0%,
       100% {
         transform: scale(1);
       }
+
       50% {
         transform: scale(1.028);
       }
@@ -322,25 +336,24 @@
     /* ---------- faixa atual ---------- */
     .track-block {
       text-align: center;
-      margin-bottom: 16px;
-      min-height: 58px;
+      min-height: 0;
     }
 
     .track-label {
       display: block;
-      font-size: .66rem;
+      font-size: .62rem;
       font-weight: 800;
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .track {
-      font-size: 1.24rem;
+      font-size: clamp(1rem, 1.5vh + .5rem, 1.2rem);
       font-weight: 800;
       letter-spacing: -.015em;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--text-strong);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -349,8 +362,8 @@
     }
 
     .artist {
-      margin-top: 3px;
-      font-size: .92rem;
+      margin-top: 2px;
+      font-size: .86rem;
       font-weight: 600;
       color: #a9c3e6;
       overflow: hidden;
@@ -362,14 +375,13 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
     }
 
     .play {
       flex: 0 0 auto;
-      width: 68px;
-      height: 68px;
+      width: clamp(54px, 8vh, 66px);
+      height: clamp(54px, 8vh, 66px);
       display: grid;
       place-items: center;
       border: 0;
@@ -393,8 +405,8 @@
     }
 
     .play svg {
-      width: 27px;
-      height: 27px;
+      width: 26px;
+      height: 26px;
       fill: currentColor;
     }
 
@@ -414,8 +426,9 @@
       flex: 1 1 auto;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 12px;
+      gap: 8px;
+      min-width: 0;
+      padding: 8px 12px;
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -493,16 +506,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 2px 0;
+      padding-top: 7px;
       border-top: 1px solid var(--line);
-      margin-bottom: 14px;
     }
 
     .status {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: .78rem;
+      font-size: .76rem;
       font-weight: 600;
       color: var(--muted);
       min-width: 0;
@@ -551,6 +563,7 @@
         height: 3px;
         opacity: .55;
       }
+
       to {
         height: 13px;
         opacity: 1;
@@ -562,7 +575,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: .78rem;
+      font-size: .76rem;
       font-weight: 700;
       color: #b9cde8;
     }
@@ -578,18 +591,16 @@
     .sleep {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
     .sleep-label {
-      font-size: .68rem;
+      font-size: .64rem;
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-right: 2px;
     }
 
     .chip {
@@ -597,9 +608,9 @@
       background: var(--surface-2);
       color: #c3d5ee;
       font-family: inherit;
-      font-size: .76rem;
+      font-size: .72rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       transition: background .18s ease, border-color .18s ease, color .18s ease;
@@ -618,10 +629,9 @@
 
     .sleep-status {
       flex: 1 1 100%;
-      font-size: .74rem;
+      font-size: .72rem;
       font-weight: 600;
       color: #86efac;
-      min-height: 0;
     }
 
     .sleep-status:empty {
@@ -640,13 +650,13 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 42px;
+      min-height: 36px;
       padding: 0 10px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: #d6e4f7;
-      font-size: .82rem;
+      font-size: .78rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -661,61 +671,213 @@
     }
 
     .action svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       fill: currentColor;
     }
 
-    /* ---------- texto SEO ---------- */
-    .info {
-      text-align: center;
-      padding: 0 6px;
+    /* ---------- coluna lateral ---------- */
+    .side {
+      display: grid;
+      gap: clamp(6px, 1.1vh, 10px);
+      grid-template-rows: auto auto auto;
+      align-content: start;
+      min-height: 0;
     }
 
-    .info h2 {
-      font-size: .98rem;
-      font-weight: 800;
-      letter-spacing: -.01em;
-      color: #e4eefb;
-      margin-bottom: 6px;
-    }
-
-    .info p {
-      font-size: .82rem;
-      line-height: 1.55;
-      color: #8fa3bd;
-    }
-
-    .info-links {
+    .panel {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 14px;
-      margin-top: 10px;
-      font-size: .8rem;
-      font-weight: 700;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      min-width: 0;
     }
 
-    .info-links a {
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .panel-head span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .panel-head a {
       color: #8bb8f8;
+      flex: 0 0 auto;
       text-decoration: none;
+      letter-spacing: .04em;
+      text-transform: none;
+      font-size: .72rem;
     }
 
-    .info-links a:hover {
+    .panel-head a:hover {
       color: #cfe2ff;
       text-decoration: underline;
     }
 
-    .hint {
-      margin-top: 8px;
-      font-size: .72rem;
-      color: #7a8da6;
+    /* clima */
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .weather-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: #ffd479;
+    }
+
+    .weather-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .weather-temp {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .weather-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: .76rem;
+      color: #b6c9e2;
+      line-height: 1.25;
+    }
+
+    .weather-meta strong {
+      font-weight: 700;
+      color: #e6eefb;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .weather-meta span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* patrocinadores */
+    .sponsors {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .sponsor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      height: 44px;
+      min-width: 0;
+      padding: 4px 5px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid rgba(255, 255, 255, .16);
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .sponsor:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .9);
+    }
+
+    .sponsor img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* redes sociais */
+    .social {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social a {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: #cddcf0;
+      transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+    }
+
+    .social a:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      background: rgba(74, 144, 255, .22);
+      border-color: rgba(74, 144, 255, .5);
+    }
+
+    .social svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .social .s-wa:hover {
+      background: rgba(37, 211, 102, .22);
+      border-color: rgba(37, 211, 102, .5);
+    }
+
+    .social .s-ig:hover {
+      background: rgba(225, 48, 108, .22);
+      border-color: rgba(225, 48, 108, .5);
+    }
+
+    .social .s-fb:hover {
+      background: rgba(24, 119, 242, .24);
+      border-color: rgba(24, 119, 242, .5);
+    }
+
+    .social .s-yt:hover {
+      background: rgba(255, 0, 0, .22);
+      border-color: rgba(255, 0, 0, .5);
+    }
+
+    .social .s-tt:hover {
+      background: rgba(255, 255, 255, .14);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom));
+      bottom: max(18px, env(safe-area-inset-bottom));
       transform: translate(-50%, 14px);
       padding: 10px 16px;
       border-radius: 999px;
@@ -735,27 +897,202 @@
       transform: translate(-50%, 0);
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     :focus-visible {
       outline: 2px solid #7ab0ff;
       outline-offset: 3px;
     }
 
-    @media (max-width: 380px) {
+    /* ---------- desktop ---------- */
+    @media (min-width: 820px) and (min-height: 520px) {
+      .shell {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+        grid-template-rows: minmax(0, 1fr);
+        height: min(640px, calc(100dvh - 36px));
+      }
+
+      .player {
+        padding: clamp(18px, 2.4vh, 26px);
+        gap: clamp(8px, 1.4vh, 14px);
+      }
+
       .art-wrap {
-        width: 148px;
-        height: 148px;
+        width: clamp(150px, 27vh, 210px);
+      }
+
+      .side {
+        grid-template-rows: repeat(3, auto);
+        align-content: space-between;
+      }
+
+      .sponsors {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 8px;
+      }
+
+      .sponsor {
+        width: calc(50% - 4px);
+        height: 54px;
+      }
+
+      .social {
+        gap: 9px;
+      }
+
+      .social a {
+        width: 42px;
+        height: 42px;
+      }
+    }
+
+    /* ---------- telas baixas ---------- */
+    @media (max-height: 700px) and (max-width: 819px) {
+      body {
+        padding: 6px;
+      }
+
+      .shell {
+        gap: 6px;
+      }
+
+      .player {
+        padding: 9px 11px;
+        gap: 4px;
+      }
+
+      .brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
+
+      .brand-name {
+        font-size: .9rem;
+      }
+
+      .brand-sub {
+        font-size: .64rem;
+      }
+
+      .live-pill {
+        padding: 4px 8px;
+        font-size: .6rem;
+      }
+
+      .art-wrap {
+        width: 72px;
+      }
+
+      .track-label {
+        font-size: .58rem;
+        margin-bottom: 1px;
       }
 
       .track {
-        font-size: 1.12rem;
+        font-size: .95rem;
       }
 
-      .actions {
-        flex-wrap: wrap;
+      .artist {
+        font-size: .78rem;
+      }
+
+      .controls {
+        gap: 8px;
+      }
+
+      .play {
+        width: 44px;
+        height: 44px;
+      }
+
+      .play svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .volume-wrap {
+        padding: 5px 9px;
+      }
+
+      .status-row {
+        padding-top: 5px;
+      }
+
+      .status,
+      .listeners {
+        font-size: .7rem;
+      }
+
+      .sleep {
+        gap: 5px;
+      }
+
+      .chip {
+        font-size: .66rem;
+        padding: 3px 7px;
       }
 
       .action {
-        flex: 1 1 46%;
+        min-height: 30px;
+        font-size: .72rem;
+      }
+
+      .panel {
+        padding: 6px 9px;
+        gap: 5px;
+        border-radius: 16px;
+      }
+
+      .panel-head {
+        font-size: .58rem;
+      }
+
+      .weather-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .weather-icon svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .weather-temp {
+        font-size: 1.15rem;
+      }
+
+      .weather-meta {
+        font-size: .7rem;
+      }
+
+      .sponsor {
+        height: 32px;
+        min-width: 68px;
+        padding: 3px 5px;
+      }
+
+      .social a {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+
+      .social svg {
+        width: 16px;
+        height: 16px;
       }
     }
 
@@ -773,116 +1110,199 @@
 </head>
 
 <body>
-  <main class="app" id="app">
-    <div class="brand">
-      <img src="../assets/positiva.png" width="40" height="40" alt="Logo da Rádio Positiva FM 95,1">
-      <div>
-        <h1 class="brand-name">Rádio Positiva FM<span class="brand-sub">95,1 · Angra dos Reis</span></h1>
+  <div class="shell">
+    <main class="card player" id="app">
+      <div class="brand">
+        <img src="../assets/positiva.png" width="38" height="38" alt="Logo da Rádio Positiva FM 95,1">
+        <div>
+          <h1 class="brand-name">Rádio Positiva FM<span class="brand-sub">95,1 · Angra dos Reis</span></h1>
+        </div>
+        <span class="live-pill"><span class="dot" aria-hidden="true"></span> Ao vivo</span>
       </div>
-      <span class="live-pill"><span class="dot" aria-hidden="true"></span> Ao vivo</span>
-    </div>
 
-    <div class="art-wrap">
-      <img class="art" src="../assets/positiva-art.jpg" width="172" height="172"
-        alt="Rádio Positiva FM 95,1 transmitindo ao vivo de Angra dos Reis" fetchpriority="high">
-    </div>
+      <div class="art-wrap">
+        <img class="art" src="../assets/positiva-art.jpg" width="176" height="176"
+          alt="Rádio Positiva FM 95,1 transmitindo ao vivo de Angra dos Reis" fetchpriority="high">
+      </div>
 
-    <div class="track-block">
-      <span class="track-label">Tocando agora</span>
-      <h2 class="track" id="track">Rádio Positiva FM 95,1</h2>
-      <p class="artist" id="artist">Programação ao vivo de Angra dos Reis</p>
-    </div>
+      <div class="track-block">
+        <span class="track-label">Tocando agora</span>
+        <h2 class="track" id="track">Rádio Positiva FM 95,1</h2>
+        <p class="artist" id="artist">Programação ao vivo de Angra dos Reis</p>
+      </div>
 
-    <div class="controls">
-      <button class="play" id="play" type="button" aria-label="Ouvir a rádio ao vivo" aria-pressed="false">
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l10.5-6.86a1.06 1.06 0 0 0 0-1.8L9.56 4.24A1.06 1.06 0 0 0 8 5.14Z" />
-        </svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />
-        </svg>
-      </button>
-
-      <div class="volume-wrap">
-        <button class="mute" id="mute" type="button" aria-label="Silenciar" aria-pressed="false">
-          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.5-.9a5 5 0 0 1 0 7.8v-1.9a3.1 3.1 0 0 0 0-4v-1.9Zm0-3.5a8.5 8.5 0 0 1 0 14.8v-1.9a6.6 6.6 0 0 0 0-11v-1.9Z" />
+      <div class="controls">
+        <button class="play" id="play" type="button" aria-label="Ouvir a rádio ao vivo" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l10.5-6.86a1.06 1.06 0 0 0 0-1.8L9.56 4.24A1.06 1.06 0 0 0 8 5.14Z" />
           </svg>
-          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.6 3 2.2 2.2-1.2 1.2-2.2-2.2-2.2 2.2-1.2-1.2 2.2-2.2-2.2-2.2 1.2-1.2 2.2 2.2 2.2-2.2 1.2 1.2-2.2 2.2Z" />
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />
           </svg>
         </button>
-        <label class="sr-only" for="volume" hidden>Volume da rádio</label>
-        <input id="volume" type="range" min="0" max="100" step="1" value="75" aria-label="Volume da rádio">
+
+        <div class="volume-wrap">
+          <button class="mute" id="mute" type="button" aria-label="Silenciar" aria-pressed="false">
+            <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.5-.9a5 5 0 0 1 0 7.8v-1.9a3.1 3.1 0 0 0 0-4v-1.9Zm0-3.5a8.5 8.5 0 0 1 0 14.8v-1.9a6.6 6.6 0 0 0 0-11v-1.9Z" />
+            </svg>
+            <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.6 3 2.2 2.2-1.2 1.2-2.2-2.2-2.2 2.2-1.2-1.2 2.2-2.2-2.2-2.2 1.2-1.2 2.2 2.2 2.2-2.2 1.2 1.2-2.2 2.2Z" />
+            </svg>
+          </button>
+          <label class="sr-only" for="volume">Volume da rádio</label>
+          <input id="volume" type="range" min="0" max="100" step="1" value="75" aria-label="Volume da rádio">
+        </div>
       </div>
-    </div>
 
-    <div class="status-row">
-      <span class="status">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="status-text" id="status" role="status" aria-live="polite">Toque no play para ouvir</span>
-      </span>
-      <span class="listeners">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1.5a1.5 1.5 0 0 0 1.5-1.5v-4A1.5 1.5 0 0 0 8.5 13H7v-2a5 5 0 0 1 10 0v2h-1.5a1.5 1.5 0 0 0-1.5 1.5v4A1.5 1.5 0 0 0 15.5 20H17a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8Z" />
-        </svg>
-        <span id="listeners">-- ouvintes</span>
-      </span>
-    </div>
+      <div class="status-row">
+        <span class="status">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="status-text" id="status" role="status" aria-live="polite">Toque no play para ouvir</span>
+        </span>
+        <span class="listeners">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1.5a1.5 1.5 0 0 0 1.5-1.5v-4A1.5 1.5 0 0 0 8.5 13H7v-2a5 5 0 0 1 10 0v2h-1.5a1.5 1.5 0 0 0-1.5 1.5v4A1.5 1.5 0 0 0 15.5 20H17a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8Z" />
+          </svg>
+          <span id="listeners">-- ouvintes</span>
+        </span>
+      </div>
 
-    <div class="sleep">
-      <span class="sleep-label">Dormir</span>
-      <button class="chip" type="button" data-min="15" aria-pressed="false">15 min</button>
-      <button class="chip" type="button" data-min="30" aria-pressed="false">30 min</button>
-      <button class="chip" type="button" data-min="60" aria-pressed="false">60 min</button>
-      <button class="chip" type="button" data-min="0" aria-pressed="true">Desligado</button>
-      <span class="sleep-status" id="sleepStatus" role="status" aria-live="polite"></span>
-    </div>
+      <div class="sleep">
+        <span class="sleep-label">Dormir</span>
+        <button class="chip" type="button" data-min="15" aria-pressed="false">15 min</button>
+        <button class="chip" type="button" data-min="30" aria-pressed="false">30 min</button>
+        <button class="chip" type="button" data-min="60" aria-pressed="false">60 min</button>
+        <button class="chip" type="button" data-min="0" aria-pressed="true">Desligado</button>
+        <span class="sleep-status" id="sleepStatus" role="status" aria-live="polite"></span>
+      </div>
 
-    <div class="actions">
-      <button class="action" id="share" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M18 16.1a2.9 2.9 0 0 0-2.1.9l-6.2-3.6a3 3 0 0 0 0-2.8L15.9 7a3 3 0 1 0-.9-2.1v.3L8.9 8.8a3 3 0 1 0 0 6.4l6.2 3.6v.3a3 3 0 1 0 2.9-3Z" />
-        </svg>
-        Compartilhar
-      </button>
-      <a class="action" href="https://wa.me/5524999936696" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4Zm-2.6 4c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.6.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.8-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.4v-.4l-.7-1.6c-.1-.3-.2-.3-.4-.3h-.3Z" />
-        </svg>
-        WhatsApp
-      </a>
-      <a class="action" href="../index.html" id="portal">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3 3 10h2v10h6v-6h2v6h6V10h2L12 3Z" />
-        </svg>
-        Portal
-      </a>
-    </div>
-  </main>
+      <div class="actions">
+        <button class="action" id="share" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M18 16.1a2.9 2.9 0 0 0-2.1.9l-6.2-3.6a3 3 0 0 0 0-2.8L15.9 7a3 3 0 1 0-.9-2.1v.3L8.9 8.8a3 3 0 1 0 0 6.4l6.2 3.6v.3a3 3 0 1 0 2.9-3Z" />
+          </svg>
+          Compartilhar
+        </button>
+        <a class="action" href="../index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 3 10h2v10h6v-6h2v6h6V10h2L12 3Z" />
+          </svg>
+          Portal
+        </a>
+      </div>
+    </main>
 
-  <section class="info">
-    <h2>Ouça a Positiva FM ao vivo, sem instalar nada</h2>
-    <p>Este player abre direto no navegador do celular ou do computador e conecta você à transmissão ao vivo da 95,1 FM
-      de Angra dos Reis. Não precisa de cadastro, aplicativo ou login.</p>
-    <p class="hint">Dica: no celular, toque em “Adicionar à tela inicial” para abrir o player como um app.</p>
-    <div class="info-links">
-      <a href="../index.html#programacao">Programação do dia</a>
-      <a href="../index.html#locutores">Locutores</a>
-      <a href="../index.html#contato">Contato</a>
-    </div>
-  </section>
+    <aside class="side">
+      <section class="card panel" aria-labelledby="clima-titulo">
+        <div class="panel-head">
+          <span id="clima-titulo">Clima em Angra</span>
+          <span id="climaHora">agora</span>
+        </div>
+        <div class="weather-main">
+          <span class="weather-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.5 19a4.5 4.5 0 0 1-.5-8.97 6 6 0 0 1 11.6 1.6A3.75 3.75 0 0 1 17.5 19h-11Z" />
+            </svg>
+          </span>
+          <strong class="weather-temp" id="climaTemp">--°</strong>
+          <span class="weather-meta">
+            <strong id="climaCond">Carregando o tempo...</strong>
+            <span id="climaRange">mínima e máxima de hoje</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="card panel panel-sponsors" aria-labelledby="patro-titulo">
+        <div class="panel-head">
+          <span id="patro-titulo">Patrocinadores</span>
+          <a href="https://wa.me/5524999936696" target="_blank" rel="noopener noreferrer">Anuncie</a>
+        </div>
+        <div class="sponsors">
+          <a class="sponsor" href="https://www.instagram.com/restaurantecantinhodaval/" target="_blank"
+            rel="noopener noreferrer" aria-label="Cantinho da Val Restaurante">
+            <img src="../assets/parceiros/cantinho-da-val.jpg" alt="Cantinho da Val Restaurante" loading="lazy">
+          </a>
+          <a class="sponsor" href="https://sourjnet.com.br/" target="_blank" rel="noopener noreferrer"
+            aria-label="Sourj Net">
+            <img src="../assets/parceiros/sourj-net.jpg" alt="Sourj Net" loading="lazy">
+          </a>
+          <a class="sponsor" href="https://www.instagram.com/lojasnalin/" target="_blank" rel="noopener noreferrer"
+            aria-label="Lojas Nalin">
+            <img src="../assets/parceiros/lojas-nalin.svg" alt="Lojas Nalin" loading="lazy">
+          </a>
+          <a class="sponsor" href="https://www.facebook.com/casagloborj/" target="_blank" rel="noopener noreferrer"
+            aria-label="Casa Globo">
+            <img src="../assets/parceiros/casa-globo.jpg" alt="Casa Globo" loading="lazy">
+          </a>
+          <a class="sponsor" href="https://www.instagram.com/gipoiaescolanautica/" target="_blank"
+            rel="noopener noreferrer" aria-label="Gipóia Escola Náutica">
+            <img src="../assets/parceiros/gipoia-escola-nautica.jpg" alt="Gipóia Escola Náutica" loading="lazy">
+          </a>
+        </div>
+      </section>
+
+      <section class="card panel" aria-labelledby="social-titulo">
+        <div class="panel-head">
+          <span id="social-titulo">Redes sociais</span>
+          <span>@positivafm95</span>
+        </div>
+        <div class="social">
+          <a class="s-ig" href="https://www.instagram.com/positivafm95" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram da Positiva FM">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.25.07 1.64.07 4.81s0 3.56-.07 4.81c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.64.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.56 2.2 15.17 2.2 12s0-3.56.07-4.81c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.44 2.21 8.83 2.2 12 2.2Zm0 1.8c-3.15 0-3.5.01-4.73.07-.9.04-1.32.19-1.62.3-.4.16-.68.34-.98.64-.3.3-.48.58-.64.98-.11.3-.26.72-.3 1.62-.06 1.23-.07 1.58-.07 4.39s.01 3.16.07 4.39c.04.9.19 1.32.3 1.62.16.4.34.68.64.98.3.3.58.48.98.64.3.11.72.26 1.62.3 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.9-.04 1.32-.19 1.62-.3.4-.16.68-.34.98-.64.3-.3.48-.58.64-.98.11-.3.26-.72.3-1.62.06-1.23.07-1.58.07-4.39s-.01-3.16-.07-4.39c-.04-.9-.19-1.32-.3-1.62-.16-.4-.34-.68-.64-.98-.3-.3-.58-.48-.98-.64-.3-.11-.72-.26-1.62-.3-1.23-.06-1.58-.07-4.73-.07Zm0 3.05a4.95 4.95 0 1 1 0 9.9 4.95 4.95 0 0 1 0-9.9Zm0 1.8a3.15 3.15 0 1 0 0 6.3 3.15 3.15 0 0 0 0-6.3Zm5.15-3.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z" />
+            </svg>
+          </a>
+          <a class="s-fb" href="https://www.facebook.com/positivafm95/" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook da Positiva FM">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.05 1.46-4.05 4.15v2.27H7.5V14h2.73v8h3.27Z" />
+            </svg>
+          </a>
+          <a class="s-yt" href="https://www.youtube.com/@positivafm95" target="_blank" rel="noopener noreferrer"
+            aria-label="YouTube da Positiva FM">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z" />
+            </svg>
+          </a>
+          <a class="s-tt" href="https://www.tiktok.com/@positivafmangra" target="_blank" rel="noopener noreferrer"
+            aria-label="TikTok da Positiva FM">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16.6 2h-3.1v13.1a2.5 2.5 0 1 1-2-2.45V9.5a5.6 5.6 0 1 0 5.1 5.58V8.63A6.2 6.2 0 0 0 20.2 9.9V6.74A3.6 3.6 0 0 1 16.6 2Z" />
+            </svg>
+          </a>
+          <a class="s-wa" href="https://wa.me/5524999936696" target="_blank" rel="noopener noreferrer"
+            aria-label="WhatsApp da Positiva FM">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4Zm-2.6 4c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.6.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.8-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.4v-.4l-.7-1.6c-.1-.3-.2-.3-.4-.3h-.3Z" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <h2 class="sr-only">Ouça a Rádio Positiva FM 95,1 ao vivo, sem instalar nada</h2>
+  <p class="sr-only">Player online da Rádio Positiva FM 95,1 de Angra dos Reis. Abre direto no navegador do celular ou do
+    computador, sem cadastro, aplicativo ou login. Também dá para adicionar à tela inicial e usar como app.</p>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript>
-    <p class="info">O player precisa de JavaScript. Você também pode ouvir o stream direto em
-      <a href="https://sv15.hdradios.net:8914/stream">sv15.hdradios.net:8914/stream</a>.
+    <p style="position:relative;z-index:1;text-align:center;padding:12px;font-size:.85rem">
+      O player precisa de JavaScript. Você também pode ouvir o stream direto em
+      <a href="https://sv15.hdradios.net:8914/stream" style="color:#8bb8f8">sv15.hdradios.net:8914/stream</a>.
     </p>
   </noscript>
 
@@ -893,6 +1313,20 @@
       var STREAM_URL = 'https://sv15.hdradios.net:8914/stream';
       var API_URL = 'https://painel.hdradios.net/api-json/VkRCU2NtVkZOVUpRVkRBOStS';
       var SHARE_URL = 'https://radiopositivafm.com.br/play/';
+      var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-23.0067&longitude=-44.3181' +
+        '&current=temperature_2m,apparent_temperature,is_day,weather_code' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+        '&timezone=America%2FSao_Paulo&forecast_days=1';
+
+      var WEATHER = {
+        0: 'Céu limpo', 1: 'Predomínio de sol', 2: 'Parcialmente nublado', 3: 'Nublado',
+        45: 'Neblina', 48: 'Neblina gelada', 51: 'Garoa fraca', 53: 'Garoa', 55: 'Garoa forte',
+        56: 'Garoa congelante', 57: 'Garoa congelante', 61: 'Chuva fraca', 63: 'Chuva',
+        65: 'Chuva forte', 66: 'Chuva congelante', 67: 'Chuva congelante', 71: 'Neve fraca',
+        73: 'Neve', 75: 'Neve forte', 77: 'Granizo', 80: 'Pancadas fracas', 81: 'Pancadas',
+        82: 'Pancadas fortes', 85: 'Neve fraca', 86: 'Neve forte', 95: 'Trovoada',
+        96: 'Trovoada com granizo', 99: 'Trovoada forte'
+      };
 
       var app = document.getElementById('app');
       var audio = new Audio();
@@ -1001,6 +1435,7 @@
         if (audio.volume > 0 && audio.muted) {
           audio.muted = false;
           muteBtn.setAttribute('aria-pressed', 'false');
+          muteBtn.setAttribute('aria-label', 'Silenciar');
           app.classList.remove('is-muted');
         }
         paintVolume();
@@ -1061,7 +1496,7 @@
         });
       });
 
-      /* ---------- compartilhar ---------- */
+      /* ---------- toast e compartilhar ---------- */
       function toast(text) {
         toastEl.textContent = text;
         toastEl.classList.add('show');
@@ -1167,8 +1602,50 @@
       fetchNowPlaying();
       setInterval(fetchNowPlaying, 30000);
 
+      /* ---------- clima ---------- */
+      function weatherText(code, isDay) {
+        if (isDay === 0 && (code === 0 || code === 1)) return 'Noite limpa';
+        return WEATHER[code] || 'Tempo estável';
+      }
+
+      var climaTemp = document.getElementById('climaTemp');
+      var climaCond = document.getElementById('climaCond');
+      var climaRange = document.getElementById('climaRange');
+      var climaHora = document.getElementById('climaHora');
+
+      function loadClima() {
+        fetch(WEATHER_URL, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('http ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            var now = data.current || {};
+            var daily = data.daily || {};
+            var max = (daily.temperature_2m_max || [])[0];
+            var min = (daily.temperature_2m_min || [])[0];
+            if (typeof now.temperature_2m === 'number') {
+              climaTemp.textContent = Math.round(now.temperature_2m) + '°';
+            }
+            climaCond.textContent = weatherText(now.weather_code, now.is_day);
+            if (typeof max === 'number' && typeof min === 'number') {
+              climaRange.textContent = 'Máx. ' + Math.round(max) + '° · Mín. ' + Math.round(min) + '°';
+            }
+            climaHora.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          })
+          .catch(function () {
+            climaCond.textContent = 'Clima indisponível';
+            climaRange.textContent = 'Angra dos Reis, RJ';
+          });
+      }
+
+      loadClima();
+      setInterval(loadClima, 600000);
+
       document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) fetchNowPlaying();
+        if (document.hidden) return;
+        fetchNowPlaying();
+        loadClima();
       });
 
       document.addEventListener('keydown', function (event) {
