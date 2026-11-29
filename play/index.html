@@ -1,19 +1,1185 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecionando...</title>
-    
-    <!-- Redirecionamento instantâneo via HTML Meta -->
-    <meta http-equiv="refresh" content="0;url=https://radiopositivafm.com.br/">
-    
-    <!-- Redirecionamento via JavaScript (fallback rápido) -->
-    <script>
-        window.location.href = "https://radiopositivafm.com.br/";
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Player ao Vivo | Rádio Positiva FM 95,1 - Angra dos Reis</title>
+  <meta name="description"
+    content="Ouça a Rádio Positiva FM 95,1 de Angra dos Reis ao vivo no player online. Sem instalar aplicativo, sem cadastro e sem propaganda no áudio: só música e programação local 24 horas.">
+  <link rel="canonical" href="https://radiopositivafm.com.br/play/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Positiva FM">
+  <meta name="apple-mobile-web-app-title" content="Positiva FM">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rádio Positiva FM 95,1">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://radiopositivafm.com.br/play/">
+  <meta property="og:title" content="Player ao vivo da Rádio Positiva FM 95,1">
+  <meta property="og:description"
+    content="Aperte o play e ouça a Positiva FM de Angra dos Reis ao vivo, direto no navegador.">
+  <meta property="og:image" content="https://radiopositivafm.com.br/assets/og-positiva.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo da Rádio Positiva FM 95,1">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Player ao vivo da Rádio Positiva FM 95,1">
+  <meta name="twitter:description" content="Ouça ao vivo, direto no navegador, sem instalar nada.">
+  <meta name="twitter:image" content="https://radiopositivafm.com.br/assets/og-positiva.jpg">
+
+  <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://sv15.hdradios.net">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RadioStation",
+        "@id": "https://radiopositivafm.com.br/#radio",
+        "name": "Rádio Positiva FM",
+        "alternateName": "Positiva FM 95,1",
+        "url": "https://radiopositivafm.com.br/",
+        "logo": "https://radiopositivafm.com.br/assets/positiva.png",
+        "image": "https://radiopositivafm.com.br/assets/og-positiva.jpg",
+        "description": "Rádio Positiva FM 95,1 de Angra dos Reis, no Rio de Janeiro. Música, informação e programação local 24 horas por dia.",
+        "broadcastFrequency": "95.1 FM",
+        "areaServed": { "@type": "City", "name": "Angra dos Reis" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Angra dos Reis",
+          "addressRegion": "RJ",
+          "addressCountry": "BR"
+        },
+        "email": "positivafm95.1@gmail.com",
+        "telephone": "+55-24-99993-6696",
+        "sameAs": [
+          "https://www.facebook.com/positivafm95/",
+          "https://www.instagram.com/positivafm95",
+          "https://www.youtube.com/@positivafm95",
+          "https://www.tiktok.com/@positivafmangra"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://radiopositivafm.com.br/play/#webpage",
+        "url": "https://radiopositivafm.com.br/play/",
+        "name": "Player ao Vivo | Rádio Positiva FM 95,1 - Angra dos Reis",
+        "description": "Player online da Rádio Positiva FM 95,1 de Angra dos Reis. Ouça ao vivo no navegador, sem instalar aplicativo.",
+        "inLanguage": "pt-BR",
+        "isPartOf": { "@id": "https://radiopositivafm.com.br/#website" },
+        "about": { "@id": "https://radiopositivafm.com.br/#radio" },
+        "primaryImageOfPage": "https://radiopositivafm.com.br/assets/positiva.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portal", "item": "https://radiopositivafm.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Player ao vivo", "item": "https://radiopositivafm.com.br/play/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg-0: #060b14;
+      --bg-1: #0a1322;
+      --surface: rgba(19, 31, 50, .86);
+      --surface-2: rgba(255, 255, 255, .05);
+      --line: rgba(255, 255, 255, .09);
+      --line-strong: rgba(255, 255, 255, .18);
+      --text: #eaf1fb;
+      --text-strong: #ffffff;
+      --muted: #93a6c0;
+      --brand: #2f7ae8;
+      --brand-2: #1d5fd1;
+      --brand-soft: rgba(47, 122, 232, .16);
+      --live: #22c55e;
+      --radius: 26px;
+      --font: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: clamp(14px, 3vw, 28px);
+      padding-bottom: max(clamp(14px, 3vw, 28px), env(safe-area-inset-bottom));
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 620px at 15% -10%, rgba(29, 95, 209, .42), transparent 62%),
+        radial-gradient(900px 520px at 105% 108%, rgba(34, 197, 94, .16), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 78%);
+      z-index: 0;
+    }
+
+    .app,
+    .info {
+      position: relative;
+      z-index: 1;
+      width: min(430px, 100%);
+    }
+
+    /* ---------- cartão do player ---------- */
+    .app {
+      background: linear-gradient(180deg, rgba(23, 37, 59, .94), rgba(10, 18, 31, .97));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow:
+        0 40px 90px -46px rgba(0, 0, 0, .95),
+        0 0 0 1px rgba(255, 255, 255, .03) inset,
+        0 1px 0 rgba(255, 255, 255, .07) inset;
+      backdrop-filter: blur(14px);
+      animation: rise .5s cubic-bezier(.2, .8, .3, 1) both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .9);
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .live-pill {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, .35);
+      background: rgba(34, 197, 94, .12);
+      color: #86efac;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, .7);
+      animation: ping 2s ease-out infinite;
+    }
+
+    @keyframes ping {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .65);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    /* ---------- capa ---------- */
+    .art-wrap {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      margin: 6px auto 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 38px;
+      background: conic-gradient(from 0deg, rgba(47, 122, 232, .9), rgba(34, 197, 94, .55), rgba(47, 122, 232, .1), rgba(47, 122, 232, .9));
+      opacity: .35;
+      filter: blur(16px);
+      transition: opacity .35s ease;
+    }
+
+    .is-playing .art-wrap::before {
+      opacity: .85;
+      animation: spin 9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .art {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .95);
+      transform: scale(1);
+      transition: transform .35s cubic-bezier(.2, .8, .3, 1);
+    }
+
+    .is-playing .art {
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.028);
+      }
+    }
+
+    /* ---------- faixa atual ---------- */
+    .track-block {
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 58px;
+    }
+
+    .track-label {
+      display: block;
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .track {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -.015em;
+      line-height: 1.25;
+      color: var(--text-strong);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .artist {
+      margin-top: 3px;
+      font-size: .92rem;
+      font-weight: 600;
+      color: #a9c3e6;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ---------- controles ---------- */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .play {
+      flex: 0 0 auto;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(160deg, #4a90ff 0%, var(--brand-2) 70%);
+      box-shadow:
+        0 18px 30px -14px rgba(29, 95, 209, .95),
+        0 0 0 1px rgba(255, 255, 255, .16) inset;
+      transition: transform .18s ease, box-shadow .25s ease, filter .2s ease;
+    }
+
+    .play:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .play:active {
+      transform: scale(.96);
+    }
+
+    .play svg {
+      width: 27px;
+      height: 27px;
+      fill: currentColor;
+    }
+
+    .play .icon-pause {
+      display: none;
+    }
+
+    .is-playing .play .icon-play {
+      display: none;
+    }
+
+    .is-playing .play .icon-pause {
+      display: block;
+    }
+
+    .volume-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .mute {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: none;
+      color: #b9cde8;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .mute:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .mute svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .mute .icon-off {
+      display: none;
+    }
+
+    .is-muted .mute .icon-on {
+      display: none;
+    }
+
+    .is-muted .mute .icon-off {
+      display: block;
+    }
+
+    input[type="range"] {
+      flex: 1 1 auto;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4a90ff var(--fill, 75%), rgba(255, 255, 255, .16) var(--fill, 75%));
+      cursor: pointer;
+      outline-offset: 6px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--brand);
+      box-shadow: 0 0 0 4px rgba(47, 122, 232, .22);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--brand);
+    }
+
+    /* ---------- status ---------- */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 2px 0;
+      border-top: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .status-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      flex: 0 0 auto;
+    }
+
+    .eq i {
+      width: 3px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--brand);
+      transform-origin: bottom;
+    }
+
+    .is-playing .eq i {
+      animation: eq .9s ease-in-out infinite alternate;
+    }
+
+    .is-playing .eq i:nth-child(2) {
+      animation-delay: .18s;
+    }
+
+    .is-playing .eq i:nth-child(3) {
+      animation-delay: .34s;
+    }
+
+    .is-playing .eq i:nth-child(4) {
+      animation-delay: .1s;
+    }
+
+    @keyframes eq {
+      from {
+        height: 3px;
+        opacity: .55;
+      }
+      to {
+        height: 13px;
+        opacity: 1;
+      }
+    }
+
+    .listeners {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: #b9cde8;
+    }
+
+    .listeners svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      opacity: .85;
+    }
+
+    /* ---------- dormir ---------- */
+    .sleep {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sleep-label {
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: #c3d5ee;
+      font-family: inherit;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--brand-soft);
+      border-color: rgba(74, 144, 255, .6);
+      color: #cfe2ff;
+    }
+
+    .sleep-status {
+      flex: 1 1 100%;
+      font-size: .74rem;
+      font-weight: 600;
+      color: #86efac;
+      min-height: 0;
+    }
+
+    .sleep-status:empty {
+      display: none;
+    }
+
+    /* ---------- ações ---------- */
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: #d6e4f7;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .action:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .action svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* ---------- texto SEO ---------- */
+    .info {
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .info h2 {
+      font-size: .98rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      color: #e4eefb;
+      margin-bottom: 6px;
+    }
+
+    .info p {
+      font-size: .82rem;
+      line-height: 1.55;
+      color: #8fa3bd;
+    }
+
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      margin-top: 10px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .info-links a {
+      color: #8bb8f8;
+      text-decoration: none;
+    }
+
+    .info-links a:hover {
+      color: #cfe2ff;
+      text-decoration: underline;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: .72rem;
+      color: #7a8da6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(12, 20, 33, .96);
+      border: 1px solid var(--line-strong);
+      color: #eaf1fb;
+      font-size: .82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    :focus-visible {
+      outline: 2px solid #7ab0ff;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 380px) {
+      .art-wrap {
+        width: 148px;
+        height: 148px;
+      }
+
+      .track {
+        font-size: 1.12rem;
+      }
+
+      .actions {
+        flex-wrap: wrap;
+      }
+
+      .action {
+        flex: 1 1 46%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <p>Se você não for redirecionado automaticamente, <a href="https://radiopositivafm.com.br/">clique aqui</a>.</p>
+  <main class="app" id="app">
+    <div class="brand">
+      <img src="../assets/positiva.png" width="40" height="40" alt="Logo da Rádio Positiva FM 95,1">
+      <div>
+        <h1 class="brand-name">Rádio Positiva FM<span class="brand-sub">95,1 · Angra dos Reis</span></h1>
+      </div>
+      <span class="live-pill"><span class="dot" aria-hidden="true"></span> Ao vivo</span>
+    </div>
+
+    <div class="art-wrap">
+      <img class="art" src="../assets/positiva-art.jpg" width="172" height="172"
+        alt="Rádio Positiva FM 95,1 transmitindo ao vivo de Angra dos Reis" fetchpriority="high">
+    </div>
+
+    <div class="track-block">
+      <span class="track-label">Tocando agora</span>
+      <h2 class="track" id="track">Rádio Positiva FM 95,1</h2>
+      <p class="artist" id="artist">Programação ao vivo de Angra dos Reis</p>
+    </div>
+
+    <div class="controls">
+      <button class="play" id="play" type="button" aria-label="Ouvir a rádio ao vivo" aria-pressed="false">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l10.5-6.86a1.06 1.06 0 0 0 0-1.8L9.56 4.24A1.06 1.06 0 0 0 8 5.14Z" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />
+        </svg>
+      </button>
+
+      <div class="volume-wrap">
+        <button class="mute" id="mute" type="button" aria-label="Silenciar" aria-pressed="false">
+          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.5-.9a5 5 0 0 1 0 7.8v-1.9a3.1 3.1 0 0 0 0-4v-1.9Zm0-3.5a8.5 8.5 0 0 1 0 14.8v-1.9a6.6 6.6 0 0 0 0-11v-1.9Z" />
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9v6h3.2L12 19V5L7.2 9H4Zm10.6 3 2.2 2.2-1.2 1.2-2.2-2.2-2.2 2.2-1.2-1.2 2.2-2.2-2.2-2.2 1.2-1.2 2.2 2.2 2.2-2.2 1.2 1.2-2.2 2.2Z" />
+          </svg>
+        </button>
+        <label class="sr-only" for="volume" hidden>Volume da rádio</label>
+        <input id="volume" type="range" min="0" max="100" step="1" value="75" aria-label="Volume da rádio">
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="status">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="status-text" id="status" role="status" aria-live="polite">Toque no play para ouvir</span>
+      </span>
+      <span class="listeners">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1.5a1.5 1.5 0 0 0 1.5-1.5v-4A1.5 1.5 0 0 0 8.5 13H7v-2a5 5 0 0 1 10 0v2h-1.5a1.5 1.5 0 0 0-1.5 1.5v4A1.5 1.5 0 0 0 15.5 20H17a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8Z" />
+        </svg>
+        <span id="listeners">-- ouvintes</span>
+      </span>
+    </div>
+
+    <div class="sleep">
+      <span class="sleep-label">Dormir</span>
+      <button class="chip" type="button" data-min="15" aria-pressed="false">15 min</button>
+      <button class="chip" type="button" data-min="30" aria-pressed="false">30 min</button>
+      <button class="chip" type="button" data-min="60" aria-pressed="false">60 min</button>
+      <button class="chip" type="button" data-min="0" aria-pressed="true">Desligado</button>
+      <span class="sleep-status" id="sleepStatus" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="actions">
+      <button class="action" id="share" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M18 16.1a2.9 2.9 0 0 0-2.1.9l-6.2-3.6a3 3 0 0 0 0-2.8L15.9 7a3 3 0 1 0-.9-2.1v.3L8.9 8.8a3 3 0 1 0 0 6.4l6.2 3.6v.3a3 3 0 1 0 2.9-3Z" />
+        </svg>
+        Compartilhar
+      </button>
+      <a class="action" href="https://wa.me/5524999936696" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4Zm-2.6 4c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.6.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.8-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.4v-.4l-.7-1.6c-.1-.3-.2-.3-.4-.3h-.3Z" />
+        </svg>
+        WhatsApp
+      </a>
+      <a class="action" href="../index.html" id="portal">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 3 10h2v10h6v-6h2v6h6V10h2L12 3Z" />
+        </svg>
+        Portal
+      </a>
+    </div>
+  </main>
+
+  <section class="info">
+    <h2>Ouça a Positiva FM ao vivo, sem instalar nada</h2>
+    <p>Este player abre direto no navegador do celular ou do computador e conecta você à transmissão ao vivo da 95,1 FM
+      de Angra dos Reis. Não precisa de cadastro, aplicativo ou login.</p>
+    <p class="hint">Dica: no celular, toque em “Adicionar à tela inicial” para abrir o player como um app.</p>
+    <div class="info-links">
+      <a href="../index.html#programacao">Programação do dia</a>
+      <a href="../index.html#locutores">Locutores</a>
+      <a href="../index.html#contato">Contato</a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="info">O player precisa de JavaScript. Você também pode ouvir o stream direto em
+      <a href="https://sv15.hdradios.net:8914/stream">sv15.hdradios.net:8914/stream</a>.
+    </p>
+  </noscript>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STREAM_URL = 'https://sv15.hdradios.net:8914/stream';
+      var API_URL = 'https://painel.hdradios.net/api-json/VkRCU2NtVkZOVUpRVkRBOStS';
+      var SHARE_URL = 'https://radiopositivafm.com.br/play/';
+
+      var app = document.getElementById('app');
+      var audio = new Audio();
+      var playBtn = document.getElementById('play');
+      var muteBtn = document.getElementById('mute');
+      var volume = document.getElementById('volume');
+      var statusEl = document.getElementById('status');
+      var trackEl = document.getElementById('track');
+      var artistEl = document.getElementById('artist');
+      var listenersEl = document.getElementById('listeners');
+      var sleepStatus = document.getElementById('sleepStatus');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+      var toastEl = document.getElementById('toast');
+
+      audio.preload = 'none';
+      audio.volume = 0.75;
+
+      var wantsPlay = false;
+      var sleepTimer = null;
+      var toastTimer = null;
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+      }
+
+      function setPlayingUi(playing) {
+        app.classList.toggle('is-playing', playing);
+        playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        playBtn.setAttribute('aria-label', playing ? 'Pausar a rádio' : 'Ouvir a rádio ao vivo');
+        setStatus(playing ? 'Transmitindo ao vivo' : 'Toque no play para ouvir');
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+        }
+      }
+
+      function startStream() {
+        if (!audio.src) audio.src = STREAM_URL;
+        setStatus('Conectando ao vivo...');
+        var attempt = audio.play();
+        if (attempt && attempt.catch) {
+          attempt.catch(function () {
+            wantsPlay = false;
+            setPlayingUi(false);
+            setStatus('Áudio bloqueado. Toque no play novamente.');
+          });
+        }
+      }
+
+      function stopStream() {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        setPlayingUi(false);
+      }
+
+      playBtn.addEventListener('click', function () {
+        if (wantsPlay) {
+          wantsPlay = false;
+          stopStream();
+        } else {
+          wantsPlay = true;
+          startStream();
+        }
+      });
+
+      audio.addEventListener('playing', function () {
+        setPlayingUi(true);
+      });
+
+      audio.addEventListener('pause', function () {
+        if (!wantsPlay) setPlayingUi(false);
+      });
+
+      audio.addEventListener('waiting', function () {
+        if (wantsPlay) setStatus('Carregando áudio...');
+      });
+
+      audio.addEventListener('stalled', function () {
+        if (wantsPlay) setStatus('Conexão instável, tentando novamente...');
+      });
+
+      audio.addEventListener('error', function () {
+        wantsPlay = false;
+        setPlayingUi(false);
+        setStatus('Falha na conexão. Toque no play para tentar de novo.');
+      });
+
+      /* ---------- volume ---------- */
+      function paintVolume() {
+        volume.style.setProperty('--fill', volume.value + '%');
+      }
+
+      try {
+        var saved = localStorage.getItem('positiva-volume');
+        if (saved !== null) {
+          var n = Number(saved);
+          if (!isNaN(n) && n >= 0 && n <= 100) volume.value = String(n);
+        }
+      } catch (e) { /* armazenamento bloqueado */ }
+
+      audio.volume = Number(volume.value) / 100;
+      paintVolume();
+
+      volume.addEventListener('input', function () {
+        audio.volume = Number(volume.value) / 100;
+        if (audio.volume > 0 && audio.muted) {
+          audio.muted = false;
+          muteBtn.setAttribute('aria-pressed', 'false');
+          app.classList.remove('is-muted');
+        }
+        paintVolume();
+        try {
+          localStorage.setItem('positiva-volume', volume.value);
+        } catch (e) { /* ignorado */ }
+      });
+
+      muteBtn.addEventListener('click', function () {
+        audio.muted = !audio.muted;
+        muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', audio.muted ? 'Ativar som' : 'Silenciar');
+        app.classList.toggle('is-muted', audio.muted);
+        toast(audio.muted ? 'Som silenciado' : 'Som ativado');
+      });
+
+      /* ---------- dormir ---------- */
+      function clearSleep() {
+        if (sleepTimer) {
+          clearInterval(sleepTimer);
+          sleepTimer = null;
+        }
+        sleepStatus.textContent = '';
+      }
+
+      function markChip(minutes) {
+        chips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', Number(chip.dataset.min) === minutes ? 'true' : 'false');
+        });
+      }
+
+      function startSleep(minutes) {
+        clearSleep();
+        markChip(minutes);
+        if (!minutes) return;
+        var end = Date.now() + minutes * 60000;
+        sleepTimer = setInterval(function () {
+          var left = end - Date.now();
+          if (left <= 0) {
+            clearSleep();
+            markChip(0);
+            wantsPlay = false;
+            stopStream();
+            toast('Rádio pausada pelo timer');
+            return;
+          }
+          var total = Math.floor(left / 1000);
+          var mm = Math.floor(total / 60);
+          var ss = total % 60;
+          sleepStatus.textContent = 'Desliga em ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+        }, 1000);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          startSleep(Number(chip.dataset.min) || 0);
+          if (!Number(chip.dataset.min)) toast('Timer desligado');
+        });
+      });
+
+      /* ---------- compartilhar ---------- */
+      function toast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      document.getElementById('share').addEventListener('click', function () {
+        var data = {
+          title: 'Rádio Positiva FM 95,1',
+          text: 'Ouça a Positiva FM de Angra dos Reis ao vivo',
+          url: SHARE_URL
+        };
+        if (navigator.share) {
+          navigator.share(data).catch(function () { });
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(function () {
+            toast('Link copiado');
+          }).catch(function () {
+            toast(SHARE_URL);
+          });
+          return;
+        }
+        toast(SHARE_URL);
+      });
+
+      /* ---------- tocando agora ---------- */
+      function decodeJsonBuffer(buffer) {
+        var utf8 = new TextDecoder('utf-8').decode(buffer);
+        return JSON.parse(utf8.indexOf('\uFFFD') === -1 ? utf8 : new TextDecoder('iso-8859-1').decode(buffer));
+      }
+
+      function splitSong(raw) {
+        var text = String(raw || '').trim();
+        if (!text || text === '-') return null;
+        var separators = [' - ', ' – ', ' | ', ' by '];
+        for (var i = 0; i < separators.length; i += 1) {
+          var index = text.indexOf(separators[i]);
+          if (index > 0) {
+            return {
+              artist: text.slice(0, index).trim(),
+              title: text.slice(index + separators[i].length).trim()
+            };
+          }
+        }
+        return { artist: 'Rádio Positiva FM', title: text };
+      }
+
+      function setMediaSession(title, artist) {
+        if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: title,
+            artist: artist,
+            album: 'Rádio Positiva FM 95,1',
+            artwork: [
+              { src: '../assets/icon-512.png', sizes: '512x512', type: 'image/png' }
+            ]
+          });
+        } catch (e) { /* opcional */ }
+      }
+
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler('play', function () {
+            wantsPlay = true;
+            startStream();
+          });
+          navigator.mediaSession.setActionHandler('pause', function () {
+            wantsPlay = false;
+            stopStream();
+          });
+        } catch (e) { /* opcional */ }
+      }
+
+      function fetchNowPlaying() {
+        fetch(API_URL + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('http ' + res.status);
+            return res.arrayBuffer();
+          })
+          .then(function (buffer) {
+            var data = decodeJsonBuffer(buffer);
+            var song = splitSong(data.musica_atual);
+            if (song) {
+              trackEl.textContent = song.title;
+              artistEl.textContent = song.artist;
+              setMediaSession(song.title, song.artist);
+            }
+            if (data.ouvintes_conectados) {
+              listenersEl.textContent = data.ouvintes_conectados + ' ouvintes';
+            }
+          })
+          .catch(function () {
+            listenersEl.textContent = 'ao vivo';
+          });
+      }
+
+      fetchNowPlaying();
+      setInterval(fetchNowPlaying, 30000);
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) fetchNowPlaying();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.code !== 'Space' && event.key !== ' ') return;
+        var tag = (event.target && event.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A') return;
+        event.preventDefault();
+        playBtn.click();
+      });
+    })();
+  </script>
 </body>
+
 </html>
