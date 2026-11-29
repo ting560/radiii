@@ -741,8 +741,11 @@ async function loadClima() {
 
 /* --- Mercado: câmbio, Bitcoin, bolsas e FIIs --- */
 const CURRENCY_URL = 'https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,ARS-BRL,BTC-BRL';
-const INDICES_URL = 'https://api.hgbrasil.com/finance?format=json-cors';
-const FII_URL = 'https://cotacao.b3.com.br/mds/api/v1/DailyFluctuationHistory/MXRF11';
+const B3_URL = 'https://cotacao.b3.com.br/mds/api/v1/DailyFluctuationHistory/';
+const INDICES = [
+  { ticker: 'IBOV', nome: 'Ibovespa', icon: 'fa-solid fa-arrow-trend-up' },
+  { ticker: 'IFIX', nome: 'IFIX', icon: 'fa-solid fa-building' }
+];
 const CURRENCY_ROWS = [
   { key: 'USDBRL', nome: 'Dólar' },
   { key: 'EURBRL', nome: 'Euro' },
@@ -809,27 +812,30 @@ async function loadMoedas() {
   }
 }
 
-async function fetchIndices() {
-  const res = await fetch(INDICES_URL, { cache: 'no-store' });
-  if (!res.ok) throw new Error('índices');
-  const data = await res.json();
-  const stocks = data?.results?.stocks || {};
-  const wanted = [
-    ['IBOVESPA', 'Ibovespa', 'fa-solid fa-arrow-trend-up'],
-    ['IFIX', 'IFIX', 'fa-solid fa-building']
-  ];
-  return wanted.filter(([key]) => stocks[key]).map(([key, nome, icon]) => marketItem({
-    nome, icon, valor: pointsValue(stocks[key].points), variacao: stocks[key].variation
-  }));
-}
-
-async function fetchFii() {
-  const res = await fetch(FII_URL, { cache: 'no-store' });
-  if (!res.ok) throw new Error('B3');
+async function fetchB3(ticker) {
+  const res = await fetch(`${B3_URL}${ticker}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`B3 ${ticker}`);
   const data = await res.json();
   const quotes = data?.TradgFlr?.scty?.lstQtn || [];
   const last = quotes[quotes.length - 1];
-  if (!last) throw new Error('sem cotação');
+  if (!last) throw new Error(`sem cotação ${ticker}`);
+  return last;
+}
+
+async function fetchIndices() {
+  const results = await Promise.allSettled(INDICES.map((item) => fetchB3(item.ticker)));
+  return results.map((result, index) => result.status === 'fulfilled'
+    ? marketItem({
+      nome: INDICES[index].nome,
+      icon: INDICES[index].icon,
+      valor: pointsValue(result.value.closPric),
+      variacao: result.value.prcFlcn
+    })
+    : '').filter(Boolean);
+}
+
+async function fetchFii() {
+  const last = await fetchB3('MXRF11');
   return [marketItem({ nome: 'MXRF11', icon: 'fa-solid fa-file-invoice-dollar', valor: moneyValue(last.closPric), variacao: last.prcFlcn })];
 }
 
