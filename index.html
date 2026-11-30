@@ -183,7 +183,8 @@
           <span class="kicker">Ao vivo</span>
           <h1>Rádio Positiva FM: música, informação e a voz de Angra dos Reis</h1>
           <p>Acompanhe a programação, conheça os locutores e ouça a rádio online 24 horas por dia.</p>
-          <a href="#player" class="btn-primary"><i class="fa-solid fa-circle-play"></i> Abrir player</a>
+          <a href="https://radiopositivafm.com.br/play/" class="btn-primary" target="_blank"
+            rel="noopener noreferrer"><i class="fa-solid fa-circle-play"></i> Abrir player</a>
         </div>
       </article>
 
@@ -287,9 +288,13 @@
       <div class="container">
         <div class="section-title">
           <h2>Programação</h2>
-          <span class="section-sub">Grade semanal</span>
+          <button class="schedule-toggle" id="scheduleToggle" type="button" aria-expanded="false"
+            aria-controls="scheduleBody">
+            <span class="schedule-toggle-label">Ver grade completa</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="schedule-layout">
+        <div class="schedule-layout" id="scheduleBody" hidden>
           <div class="schedule-main">
             <div class="schedule-hud">
               <span class="hud-live"><span class="live-dot"></span> Grade ao vivo</span>
@@ -501,6 +506,26 @@
       <span>© <span id="year"></span> Rádio Positiva FM. Todos os direitos reservados.</span>
     </div>
   </footer>
+
+  <dialog class="bicho-dialog" id="bichoDialog" aria-labelledby="bichoDialogTitle">
+    <div class="bicho-dialog-head">
+      <div>
+        <span class="bicho-dialog-kicker">Resultados do dia</span>
+        <h2 id="bichoDialogTitle">Jogo do Bicho · Rio de Janeiro</h2>
+      </div>
+      <button class="bicho-dialog-close" id="bichoClose" type="button" aria-label="Fechar resultados">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="bicho-dialog-controls">
+      <label for="bichoDate">Escolha o dia</label>
+      <input type="date" id="bichoDate" name="bichoDate">
+      <button class="bicho-btn-ghost" id="bichoToday" type="button">Hoje</button>
+    </div>
+    <p class="bicho-dialog-status" id="bichoStatus">Carregando...</p>
+    <div class="bicho-dialog-list" id="bichoList"></div>
+    <p class="bicho-dialog-note">Fonte: Ponto do Bicho (RJ). Confira sempre o volante oficial da banca.</p>
+  </dialog>
 
   <script src="js/widgets-data.js"></script>
   <script src="js/app.js"></script>

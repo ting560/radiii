@@ -59,6 +59,7 @@ window.IBAHIA_WIDGETS = {
     {
       "tipo": "bicho",
       "nome": "Jogo do Bicho",
+      "date": "2026-11-29",
       "concurso": "Rio de Janeiro · 29/11/2026",
       "extracao": [
         {

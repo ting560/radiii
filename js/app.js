@@ -864,6 +864,8 @@ const BICHO_ANIMAIS = ['Avestruz', 'Águia', 'Burro', 'Borboleta', 'Cachorro', '
 let loteriasData = [];
 let bichoData = null;
 let bichoStamp = 0;
+let bichoDialog = null;
+const bichoCache = new Map();
 
 function bichoAnimal(milhar) {
   let dezena = parseInt(String(milhar).slice(-2), 10);
@@ -874,10 +876,11 @@ function bichoAnimal(milhar) {
 
 function loteriaItemHtml(i) {
   if (i.tipo === 'bicho') {
-    return `<div class="loteria-item loteria-bicho">
-        <h3>${i.nome}</h3>
-        <ul class="bicho-list">${(i.extracao || []).map(e => `<li><span class="bicho-hora">${e.nome}</span><strong class="bicho-milhar">${e.milhar}</strong><span class="bicho-animal">${e.bicho}</span></li>`).join('')}</ul>
+    return `<div class="loteria-item loteria-bicho" role="button" tabindex="0" aria-haspopup="dialog">
+        <h3>${escapeHtml(i.nome)}</h3>
+        <ul class="bicho-list">${(i.extracao || []).map(e => `<li><span class="bicho-hora">${escapeHtml(e.nome)}</span><strong class="bicho-milhar">${escapeHtml(e.milhar)}</strong><span class="bicho-animal">${escapeHtml(e.bicho)}</span></li>`).join('')}</ul>
         <p>${i.concurso || ''}</p>
+        <span class="bicho-open">Ver todos os horários <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
       </div>`;
   }
   return `<div class="loteria-item">
@@ -918,32 +921,109 @@ function bichoDateStr(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+function bichoDateFromIso(iso) {
+  const [y, m, d] = String(iso || '').split('-').map(Number);
+  return y && m && d ? new Date(y, m - 1, d) : new Date();
+}
+
+async function fetchBichoDia(date) {
+  const cached = bichoCache.get(date);
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.data;
+  const res = await fetch(`${BICHO_URL}?state=${BICHO_ESTADO}&date=${date}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`bicho ${res.status}`);
+  const json = await res.json();
+  const data = (json.data || []).filter(l => Array.isArray(l.places) && l.places.length);
+  bichoCache.set(date, { at: Date.now(), data });
+  return data;
+}
+
+function bichoItemFrom(dia, extracoes) {
+  return {
+    tipo: 'bicho',
+    nome: 'Jogo do Bicho',
+    date: bichoDateStr(dia),
+    concurso: `Rio de Janeiro · ${dia.toLocaleDateString('pt-BR')}`,
+    extracao: extracoes.map(l => ({
+      nome: String(l.lotteryName || '').replace(/-RIO\b/i, '').trim(),
+      milhar: String(l.places[0]).padStart(4, '0'),
+      bicho: bichoAnimal(l.places[0])
+    }))
+  };
+}
+
 async function loadBicho() {
   if (Date.now() - bichoStamp < 60 * 1000) return;
   const hoje = new Date();
   for (let i = 0; i < 4; i++) {
     const dia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - i);
     try {
-      const res = await fetch(`${BICHO_URL}?state=${BICHO_ESTADO}&date=${bichoDateStr(dia)}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`bicho ${res.status}`);
-      const json = await res.json();
-      const extracoes = (json.data || []).filter(l => Array.isArray(l.places) && l.places.length);
+      const extracoes = await fetchBichoDia(bichoDateStr(dia));
       if (!extracoes.length) continue;
-      bichoData = {
-        tipo: 'bicho',
-        nome: 'Jogo do Bicho',
-        concurso: `Rio de Janeiro · ${dia.toLocaleDateString('pt-BR')}`,
-        extracao: extracoes.map(l => ({
-          nome: String(l.lotteryName || '').replace(/-RIO\b/i, '').trim(),
-          milhar: String(l.places[0]).padStart(4, '0'),
-          bicho: bichoAnimal(l.places[0])
-        }))
-      };
+      bichoData = bichoItemFrom(dia, extracoes);
       bichoStamp = Date.now();
       renderLoteriasList();
       return;
     } catch (err) { /* tenta o dia anterior */ }
   }
+}
+
+function bichoPremiosHtml(places) {
+  return places.slice(0, 6).map((p, i) => `<span class="bicho-premio"><b>${i + 1}º</b> ${escapeHtml(String(p))} <em>${escapeHtml(bichoAnimal(p))}</em></span>`).join('');
+}
+
+function initBichoDialog() {
+  bichoDialog = document.getElementById('bichoDialog');
+  if (!bichoDialog) return;
+  document.getElementById('bichoClose').addEventListener('click', () => bichoDialog.close());
+  document.getElementById('bichoDate').addEventListener('change', (event) => {
+    if (event.target.value) renderBichoDialog(bichoDateFromIso(event.target.value));
+  });
+  document.getElementById('bichoToday').addEventListener('click', () => renderBichoDialog(new Date()));
+  bichoDialog.addEventListener('click', (event) => {
+    if (event.target === bichoDialog) bichoDialog.close();
+  });
+}
+
+async function renderBichoDialog(dia) {
+  const status = document.getElementById('bichoStatus');
+  const list = document.getElementById('bichoList');
+  const input = document.getElementById('bichoDate');
+  const hoje = new Date();
+  input.max = bichoDateStr(hoje);
+  input.value = bichoDateStr(dia);
+  status.textContent = 'Buscando resultados...';
+  list.innerHTML = '';
+  try {
+    let extracoes = await fetchBichoDia(bichoDateStr(dia));
+    let dataRef = dia;
+    if (!extracoes.length && bichoDateStr(dia) === bichoDateStr(hoje)) {
+      for (let i = 1; i < 4 && !extracoes.length; i++) {
+        const anterior = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - i);
+        extracoes = await fetchBichoDia(bichoDateStr(anterior));
+        dataRef = anterior;
+      }
+      if (extracoes.length) input.value = bichoDateStr(dataRef);
+    }
+    if (!extracoes.length) {
+      status.textContent = 'Sem resultados para este dia.';
+      return;
+    }
+    status.textContent = `${extracoes.length} ${extracoes.length === 1 ? 'extração' : 'extrações'} · ${dataRef.toLocaleDateString('pt-BR')}`;
+    list.innerHTML = extracoes.map(l => `
+      <article class="bicho-extra">
+        <h3>${escapeHtml(String(l.lotteryName || ''))}</h3>
+        <div class="bicho-premios">${bichoPremiosHtml(l.places)}</div>
+      </article>`).join('');
+  } catch (err) {
+    status.textContent = 'Não foi possível buscar os resultados agora. Tente novamente.';
+  }
+}
+
+function openBichoDialog() {
+  if (!bichoDialog) initBichoDialog();
+  if (!bichoDialog) return;
+  if (typeof bichoDialog.showModal === 'function' && !bichoDialog.open) bichoDialog.showModal();
+  renderBichoDialog(bichoData && bichoData.date ? bichoDateFromIso(bichoData.date) : new Date());
 }
 
 function renderHoroscopo(doc) {
@@ -1040,3 +1120,43 @@ setInterval(loadBolsas, 3 * 60 * 1000);
 setInterval(loadIbahiaWidgets, 5 * 60 * 1000);
 setInterval(loadBicho, 5 * 60 * 1000);
 setInterval(tickSchedule, 15000);
+
+initBichoDialog();
+const bichoWidget = document.getElementById('widgetLoterias');
+if (bichoWidget) {
+  bichoWidget.addEventListener('click', (event) => {
+    if (event.target.closest('.loteria-bicho')) openBichoDialog();
+  });
+  bichoWidget.addEventListener('keydown', (event) => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('.loteria-bicho')) {
+      event.preventDefault();
+      openBichoDialog();
+    }
+  });
+}
+
+function initScheduleToggle() {
+  const button = document.getElementById('scheduleToggle');
+  const body = document.getElementById('scheduleBody');
+  if (!button || !body) return;
+  const title = button.closest('.section-title');
+  const label = button.querySelector('.schedule-toggle-label');
+  const setOpen = (open) => {
+    body.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Recolher grade' : 'Ver grade completa';
+    if (title) title.classList.toggle('is-open', open);
+    if (open) renderSchedule();
+  };
+  const toggle = () => setOpen(body.hidden);
+  button.addEventListener('click', (event) => { event.stopPropagation(); toggle(); });
+  if (title) {
+    title.addEventListener('click', (event) => {
+      if (event.target.closest('#scheduleToggle')) return;
+      toggle();
+    });
+  }
+  setOpen(false);
+}
+
+initScheduleToggle();
