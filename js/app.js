@@ -858,25 +858,92 @@ async function loadBolsas() {
   }
 }
 
-function renderLoterias(doc) {
+const BICHO_URL = 'https://api.pontodobicho.com/bets/jb/results';
+const BICHO_ESTADO = 'RJ';
+const BICHO_ANIMAIS = ['Avestruz', 'Águia', 'Burro', 'Borboleta', 'Cachorro', 'Cabra', 'Carneiro', 'Camelo', 'Cobra', 'Coelho', 'Cavalo', 'Elefante', 'Galo', 'Gato', 'Jacaré', 'Leão', 'Macaco', 'Porco', 'Pavão', 'Peru', 'Touro', 'Tigre', 'Urso', 'Veado', 'Vaca'];
+let loteriasData = [];
+let bichoData = null;
+let bichoStamp = 0;
+
+function bichoAnimal(milhar) {
+  let dezena = parseInt(String(milhar).slice(-2), 10);
+  if (!Number.isFinite(dezena)) return '';
+  if (dezena === 0) dezena = 100;
+  return BICHO_ANIMAIS[Math.ceil(dezena / 4) - 1] || '';
+}
+
+function loteriaItemHtml(i) {
+  if (i.tipo === 'bicho') {
+    return `<div class="loteria-item loteria-bicho">
+        <h3>${i.nome}</h3>
+        <ul class="bicho-list">${(i.extracao || []).map(e => `<li><span class="bicho-hora">${e.nome}</span><strong class="bicho-milhar">${e.milhar}</strong><span class="bicho-animal">${e.bicho}</span></li>`).join('')}</ul>
+        <p>${i.concurso || ''}</p>
+      </div>`;
+  }
+  return `<div class="loteria-item">
+        <h3>${i.nome}</h3>
+        <div class="loteria-nums">${(i.nums || []).map(n => `<span>${n}</span>`).join('')}</div>
+        <p>${i.concurso || ''}</p>
+      </div>`;
+}
+
+function renderLoteriasList() {
   const el = document.getElementById('widgetLoterias');
+  if (!el) return;
+  const items = [...(bichoData ? [bichoData] : []), ...loteriasData];
+  if (!items.length) {
+    el.innerHTML = '<div class="widget-card-head"><span>Loterias</span><small>Indisponível</small></div><div class="widget-loading">Não foi possível carregar.</div>';
+    return;
+  }
+  el.innerHTML = `
+    <div class="widget-card-head"><span><i class="fa-solid fa-ticket" aria-hidden="true"></i> Loterias</span><small>Resultados</small></div>
+    <div class="loterias-wrap">${items.map(loteriaItemHtml).join('')}</div>
+    <p class="widget-note">Caixa via iBahia · Jogo do Bicho (RJ) via Ponto do Bicho.</p>
+  `;
+}
+
+function renderLoterias(doc) {
   const slides = [...doc.querySelectorAll('.ib-loterias .splide__slide')];
-  if (!slides.length) { el.innerHTML = '<div class="widget-card-head"><span>Loterias</span><small>Indisponível</small></div><div class="widget-loading">Não foi possível carregar.</div>'; return; }
-  const items = slides.map((s) => {
+  if (!slides.length) return;
+  loteriasData = slides.map((s) => {
     const nome = s.querySelector('h2')?.textContent?.trim() || 'Loteria';
     const nums = [...s.querySelectorAll('.numeros span')].map(n => n.textContent.trim());
     const concurso = s.querySelector('h3')?.textContent?.trim() || '';
     return { nome, nums, concurso };
-  });
-  el.innerHTML = `
-    <div class="widget-card-head"><span><i class="fa-solid fa-ticket" aria-hidden="true"></i> Loterias</span><small>Resultados</small></div>
-    <div class="loterias-wrap">${items.map(i => `
-      <div class="loteria-item">
-        <h3>${i.nome}</h3>
-        <div class="loteria-nums">${i.nums.map(n => `<span>${n}</span>`).join('')}</div>
-        <p>${i.concurso}</p>
-      </div>`).join('')}</div>
-  `;
+  }).filter(i => !/lotomania/i.test(i.nome));
+  renderLoteriasList();
+}
+
+function bichoDateStr(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+async function loadBicho() {
+  if (Date.now() - bichoStamp < 60 * 1000) return;
+  const hoje = new Date();
+  for (let i = 0; i < 4; i++) {
+    const dia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - i);
+    try {
+      const res = await fetch(`${BICHO_URL}?state=${BICHO_ESTADO}&date=${bichoDateStr(dia)}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`bicho ${res.status}`);
+      const json = await res.json();
+      const extracoes = (json.data || []).filter(l => Array.isArray(l.places) && l.places.length);
+      if (!extracoes.length) continue;
+      bichoData = {
+        tipo: 'bicho',
+        nome: 'Jogo do Bicho',
+        concurso: `Rio de Janeiro · ${dia.toLocaleDateString('pt-BR')}`,
+        extracao: extracoes.map(l => ({
+          nome: String(l.lotteryName || '').replace(/-RIO\b/i, '').trim(),
+          milhar: String(l.places[0]).padStart(4, '0'),
+          bicho: bichoAnimal(l.places[0])
+        }))
+      };
+      bichoStamp = Date.now();
+      renderLoteriasList();
+      return;
+    } catch (err) { /* tenta o dia anterior */ }
+  }
 }
 
 function renderHoroscopo(doc) {
@@ -913,16 +980,10 @@ function renderMoedasData(m) {
 }
 
 function renderLoteriasData(items) {
-  const el = document.getElementById('widgetLoterias');
-  el.innerHTML = `
-    <div class="widget-card-head"><span><i class="fa-solid fa-ticket" aria-hidden="true"></i> Loterias</span><small>Resultados</small></div>
-    <div class="loterias-wrap">${items.map(i => `
-      <div class="loteria-item">
-        <h3>${i.nome}</h3>
-        <div class="loteria-nums">${(i.nums||[]).map(n => `<span>${n}</span>`).join('')}</div>
-        <p>${i.concurso || ''}</p>
-      </div>`).join('')}</div>
-  `;
+  const list = items || [];
+  loteriasData = list.filter(i => i.tipo !== 'bicho' && !/lotomania/i.test(i.nome || ''));
+  if (!bichoData) bichoData = list.find(i => i.tipo === 'bicho') || null;
+  renderLoteriasList();
 }
 
 function renderHoroscopoData(items) {
@@ -971,9 +1032,11 @@ renderSnapshot();
 loadClima();
 loadMoedas();
 loadBolsas();
+loadBicho();
 loadIbahiaWidgets();
 setInterval(loadClima, 10 * 60 * 1000);
 setInterval(loadMoedas, 60 * 1000);
 setInterval(loadBolsas, 3 * 60 * 1000);
 setInterval(loadIbahiaWidgets, 5 * 60 * 1000);
+setInterval(loadBicho, 5 * 60 * 1000);
 setInterval(tickSchedule, 15000);

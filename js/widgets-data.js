@@ -57,29 +57,25 @@ window.IBAHIA_WIDGETS = {
   },
   "loterias": [
     {
-      "nome": "Lotomania",
-      "concurso": "Concurso 3003 • 25/11/2026",
-      "nums": [
-        "15",
-        "16",
-        "20",
-        "21",
-        "28",
-        "35",
-        "36",
-        "51",
-        "56",
-        "58",
-        "64",
-        "66",
-        "67",
-        "68",
-        "71",
-        "72",
-        "79",
-        "90",
-        "92",
-        "98"
+      "tipo": "bicho",
+      "nome": "Jogo do Bicho",
+      "concurso": "Rio de Janeiro · 29/11/2026",
+      "extracao": [
+        {
+          "nome": "FEDERAL 11h",
+          "milhar": "2204",
+          "bicho": "Avestruz"
+        },
+        {
+          "nome": "PT-RIO 14h20",
+          "milhar": "8820",
+          "bicho": "Cachorro"
+        },
+        {
+          "nome": "PTV-RIO 16h",
+          "milhar": "7975",
+          "bicho": "Pavão"
+        }
       ]
     },
     {

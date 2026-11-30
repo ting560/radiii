@@ -601,6 +601,15 @@ button { font: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .loteria-item p { margin: 0; color: var(--muted); font-size: .74rem; font-weight: 600; }
+.loteria-bicho .bicho-list { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .3rem; }
+.loteria-bicho .bicho-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .45rem;
+  padding: .3rem .45rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
+  font-size: .72rem;
+}
+.loteria-bicho .bicho-hora { color: var(--muted); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loteria-bicho .bicho-milhar { color: var(--text-strong); font-weight: 800; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.loteria-bicho .bicho-animal { color: var(--brand-text); font-weight: 800; min-width: 4.4em; text-align: right; }
 
 .horoscopo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
 .horoscopo-item {
