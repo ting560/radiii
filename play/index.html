@@ -877,7 +877,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      bottom: calc(var(--ticker-h) + env(safe-area-inset-bottom) + 16px);
       transform: translate(-50%, 14px);
       padding: 10px 16px;
       border-radius: 999px;
@@ -925,7 +925,7 @@
         grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);
         gap: clamp(12px, 1.8vh, 20px);
-        height: min(700px, calc(100dvh - clamp(24px, 3.6vw, 48px)));
+        height: min(700px, calc(100dvh - clamp(24px, 3.6vw, 48px) - var(--ticker-h)));
       }
 
       .player {
@@ -1099,7 +1099,7 @@
       }
 
       .shell {
-        height: calc(100dvh - 20px);
+        height: calc(100dvh - 20px - var(--ticker-h));
       }
 
       .player {
@@ -1315,6 +1315,198 @@
         transition-duration: .001ms !important;
       }
     }
+    /* ---------- ticker de notícias ---------- */
+    :root {
+      --ticker-h: 46px;
+    }
+
+    body.has-ticker {
+      padding-bottom: calc(var(--ticker-h) + env(safe-area-inset-bottom));
+    }
+
+    .news-ticker {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      align-items: stretch;
+      height: calc(var(--ticker-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: linear-gradient(180deg, #0d1727, #070c15);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -14px 32px -18px rgba(0, 0, 0, .95);
+    }
+
+    .news-ticker[hidden] {
+      display: none;
+    }
+
+    .news-ticker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: 0 .95rem;
+      background: var(--brand-2);
+      color: #fff;
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      white-space: nowrap;
+    }
+
+    .news-ticker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      animation: tickerPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes tickerPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .25;
+      }
+    }
+
+    .news-ticker-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .news-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll var(--ticker-duration, 60s) linear infinite;
+    }
+
+    .news-ticker-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .news-ticker:hover .news-ticker-track,
+    .news-ticker:focus-within .news-ticker-track {
+      animation-play-state: paused;
+    }
+
+    .news-ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      position: relative;
+      padding-right: 1.6rem;
+      margin-right: 1.6rem;
+      color: #dbe4f2;
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .news-ticker-item::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+      opacity: .75;
+      transform: translateY(-50%);
+    }
+
+    .news-ticker-item:hover {
+      color: #fff;
+    }
+
+    .news-ticker-item:hover .news-ticker-title {
+      text-decoration: underline;
+    }
+
+    .news-ticker-num {
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .news-ticker-src {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .news-ticker-more {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: 0 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border-left: 1px solid var(--line);
+    }
+
+    .news-ticker-more:hover {
+      background: rgba(255, 255, 255, .09);
+    }
+
+    @keyframes tickerScroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .news-ticker-more {
+        display: none;
+      }
+
+      .news-ticker-label {
+        padding: 0 .7rem;
+        font-size: .68rem;
+      }
+
+      .news-ticker-item {
+        font-size: .8rem;
+        padding-right: 1.2rem;
+        margin-right: 1.2rem;
+      }
+
+      .news-ticker-src {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .news-ticker-track {
+        animation: none;
+      }
+
+      .news-ticker-viewport {
+        overflow-x: auto;
+      }
+    }
+
   </style>
 </head>
 
@@ -1505,6 +1697,14 @@
   <h2 class="sr-only">Ouça a Rádio Positiva FM 95,1 ao vivo, sem instalar nada</h2>
   <p class="sr-only">Player online da Rádio Positiva FM 95,1 de Angra dos Reis. Abre direto no navegador do celular ou do
     computador, sem cadastro, aplicativo ou login. Também dá para adicionar à tela inicial e usar como app.</p>
+
+  <div class="news-ticker" id="newsTicker" hidden aria-label="Últimas notícias de Angra dos Reis">
+    <span class="news-ticker-label"><span class="news-ticker-dot" aria-hidden="true"></span> Notícias</span>
+    <div class="news-ticker-viewport">
+      <div class="news-ticker-track" id="newsTickerTrack"></div>
+    </div>
+    <a class="news-ticker-more" href="../index.html#noticias">Ver todas</a>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1864,6 +2064,92 @@
         event.preventDefault();
         playBtn.click();
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var bar = document.getElementById('newsTicker');
+      var track = document.getElementById('newsTickerTrack');
+      if (!bar || !track) return;
+      var WP = 'https://costazul.fm/wp-json/wp/v2/posts?per_page=9&_embed=wp%3Afeaturedmedia&orderby=date&order=desc';
+
+      function plain(html) {
+        var box = document.createElement('div');
+        box.innerHTML = html || '';
+        return (box.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function group(items) {
+        var wrap = document.createElement('div');
+        wrap.className = 'news-ticker-group';
+        items.forEach(function (item, index) {
+          var link = document.createElement('a');
+          link.className = 'news-ticker-item';
+          link.href = item.link;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          var num = document.createElement('span');
+          num.className = 'news-ticker-num';
+          num.textContent = String(index + 1);
+
+          var title = document.createElement('span');
+          title.className = 'news-ticker-title';
+          title.textContent = item.title;
+
+          link.append(num, title);
+
+          if (item.source) {
+            var src = document.createElement('span');
+            src.className = 'news-ticker-src';
+            src.textContent = item.source;
+            link.appendChild(src);
+          }
+
+          wrap.appendChild(link);
+        });
+        return wrap;
+      }
+
+      function render(items) {
+        var valid = (items || []).filter(function (item) {
+          return item && item.title && item.link;
+        }).slice(0, 10);
+        var frag = document.createDocumentFragment();
+        if (valid.length) {
+          var first = group(valid);
+          var second = group(valid);
+          second.setAttribute('aria-hidden', 'true');
+          frag.append(first, second);
+          track.style.setProperty('--ticker-duration', Math.max(45, valid.length * 9) + 's');
+        } else {
+          frag.appendChild(group([{
+            title: 'Ver as notícias de Angra dos Reis no portal da Positiva FM',
+            link: '../index.html#noticias'
+          }]));
+        }
+        track.replaceChildren(frag);
+        bar.hidden = false;
+        document.body.classList.add('has-ticker');
+      }
+
+      fetch(WP, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (posts) {
+          render((posts || []).map(function (post) {
+            return {
+              title: plain(post.title && post.title.rendered),
+              link: post.link || '',
+              source: 'Angra dos Reis'
+            };
+          }));
+        })
+        .catch(function () {
+          render([]);
+        });
     })();
   </script>
 </body>

@@ -336,11 +336,36 @@ async function fetchWpNews(url) {
   return newsItemsFromWp(posts);
 }
 
-async function loadNews() {
+let tickerSignature = null;
+
+function renderTicker(items) {
+  const track = document.getElementById('newsTickerTrack');
+  const bar = document.getElementById('newsTicker');
+  if (!track || !bar) return;
+  const valid = (items || []).filter((item) => item.title && item.link).slice(0, 10);
+  const signature = valid.map((item) => item.link).join('|');
+  if (signature === tickerSignature) return;
+  tickerSignature = signature;
+  const group = valid.map((item, index) => `
+    <a class="news-ticker-item" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
+      <span class="news-ticker-num">${index + 1}</span>
+      <span class="news-ticker-title">${escapeHtml(item.title)}</span>
+      ${item.source ? `<span class="news-ticker-src">${escapeHtml(item.source)}</span>` : ''}
+    </a>`).join('');
+  const content = group || `
+    <a class="news-ticker-item" href="${NEWS_PORTAL}" target="_blank" rel="noopener noreferrer">
+      <span class="news-ticker-title">Ver as notícias de Angra dos Reis no portal Rádio Costazul FM</span>
+    </a>`;
+  track.innerHTML = `<div class="news-ticker-group">${content}</div><div class="news-ticker-group" aria-hidden="true">${content}</div>`;
+  track.style.setProperty('--ticker-duration', `${Math.max(45, valid.length * 9)}s`);
+  bar.hidden = false;
+  document.body.classList.add('has-ticker');
+}
+
+async function fetchNewsItems() {
   for (const url of [NEWS_WP_ANGRA, NEWS_WP]) {
     try {
-      renderNews(await fetchWpNews(url));
-      return;
+      return await fetchWpNews(url);
     } catch { /* tenta a próxima fonte */ }
   }
   try {
@@ -348,18 +373,23 @@ async function loadNews() {
     if (res.ok) {
       const data = await res.json();
       if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-        renderNews(newsItemsFromRss2json(data));
-        return;
+        return newsItemsFromRss2json(data);
       }
     }
   } catch { /* tenta o próximo caminho */ }
   try {
     const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(NEWS_RSS)}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    renderNews(newsItemsFromXml(new DOMParser().parseFromString(await res.text(), 'text/xml')));
+    return newsItemsFromXml(new DOMParser().parseFromString(await res.text(), 'text/xml'));
   } catch {
-    renderNews([]);
+    return [];
   }
+}
+
+async function loadNews() {
+  const items = await fetchNewsItems();
+  renderNews(items);
+  renderTicker(items);
 }
 
 function renderTabs() {
