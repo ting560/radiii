@@ -1,8 +1,9 @@
 const STREAM_URL = 'https://sv15.hdradios.net:8914/stream';
 const API_URL = 'https://painel.hdradios.net/api-json/VkRCU2NtVkZOVUpRVkRBOStS';
 const NEWS_RSS = 'https://news.google.com/rss/search?q=Angra+dos+Reis&hl=pt-BR&gl=BR&ceid=BR:pt-BR';
+const NEWS_ACIDADE_RSS = 'https://news.google.com/rss/search?q=site:acidadecostaverde.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-BR';
 const NEWS_PAGE = 'https://news.google.com/search?q=Angra%20dos%20Reis&hl=pt-BR&gl=BR&ceid=BR:pt-BR';
-const NEWS_WP = 'https://costazul.fm/wp-json/wp/v2/posts?per_page=9&_embed=wp%3Afeaturedmedia&orderby=date&order=desc';
+const NEWS_WP = 'https://costazul.fm/wp-json/wp/v2/posts?per_page=12&_embed=wp%3Afeaturedmedia&orderby=date&order=desc';
 const NEWS_WP_ANGRA = `${NEWS_WP}&search=Angra%20dos%20Reis`;
 const NEWS_PORTAL = 'https://costazul.fm/';
 
@@ -299,7 +300,7 @@ function formatNewsDate(value) {
 function renderNews(items) {
   const grid = document.getElementById('newsGrid');
   if (!grid) return;
-  const valid = items.filter((item) => item.title && item.link).slice(0, 9);
+  const valid = items.filter((item) => item.title && item.link).slice(0, 12);
   if (!valid.length) {
     grid.innerHTML = `<div class="news-live-loading">Não foi possível carregar as notícias agora. <a href="${NEWS_PORTAL}" target="_blank" rel="noopener noreferrer">Ver as notícias de Angra</a>.</div>`;
     return;
@@ -373,18 +374,24 @@ function sortNews(items) {
     .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 }
 
+async function fetchRss2json(url, count) {
+  const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}&count=${count || 12}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('sem itens rss2json');
+  return newsItemsFromRss2json(data);
+}
+
 async function fetchNewsItems() {
-  const feeds = await Promise.allSettled([fetchWpNews(NEWS_WP), fetchWpNews(NEWS_WP_ANGRA)]);
+  const feeds = await Promise.allSettled([
+    fetchWpNews(NEWS_WP),
+    fetchWpNews(NEWS_WP_ANGRA),
+    fetchRss2json(NEWS_ACIDADE_RSS, 12)
+  ]);
   const merged = sortNews(feeds.flatMap((result) => (result.status === 'fulfilled' ? result.value : [])));
   if (merged.length) return merged;
   try {
-    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS)}&count=12`, { cache: 'no-store' });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-        return newsItemsFromRss2json(data);
-      }
-    }
+    return await fetchRss2json(NEWS_RSS, 12);
   } catch { /* tenta o próximo caminho */ }
   try {
     const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(NEWS_RSS)}`, { cache: 'no-store' });
