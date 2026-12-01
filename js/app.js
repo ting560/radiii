@@ -1197,6 +1197,79 @@ function renderHoroscopoData(items) {
   `;
 }
 
+async function fetchTextWithProxies(url, checkFn) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.ok) {
+      const text = await res.text();
+      if (!checkFn || checkFn(text)) return text;
+    }
+  } catch { /* tenta proxy */ }
+  for (const makeProxy of PROXIES) {
+    try {
+      const proxy = makeProxy(url);
+      const res = await fetch(proxy.url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      let text = '';
+      if (proxy.type === 'json') {
+        const json = await res.json();
+        text = json.contents || '';
+      } else {
+        text = await res.text();
+      }
+      if (text && (!checkFn || checkFn(text))) return text;
+    } catch { /* tenta próximo proxy */ }
+  }
+  throw new Error(`fetch ${url}`);
+}
+
+async function fetchCaixaJson(loteria) {
+  const url = `https://servicebus2.caixa.gov.br/portaldeloterias/api/${loteria}`;
+  const text = await fetchTextWithProxies(url, (t) => t.includes('listaDezenas'));
+  return JSON.parse(text);
+}
+
+function parseSomatematicaConcurso(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const strongs = [...doc.querySelectorAll('strong')];
+  const concursoEl = strongs.find((el) => /Concurso\s+\d+\s+\(de\s+\d{2}\/\d{2}\/\d{4}\)/i.test(el.textContent || ''));
+  if (!concursoEl) return null;
+  const m = (concursoEl.textContent || '').match(/Concurso\s+(\d+)\s+\(de\s+(\d{2}\/\d{2}\/\d{4})\)/i);
+  if (!m) return null;
+  return { numero: m[1], data: m[2], concursoEl };
+}
+
+async function fetchSomatematicaLotofacil() {
+  const html = await fetchTextWithProxies('https://www.somatematica.com.br/lotofacil.php', (t) => t.includes('Concurso'));
+  const info = parseSomatematicaConcurso(html);
+  if (!info) throw new Error('lotofacil parse');
+  const td = info.concursoEl.closest('tr')?.nextElementSibling;
+  const nums = (td?.textContent || '').match(/\b\d{2}\b/g) || [];
+  if (nums.length < 15) throw new Error('lotofacil nums');
+  return { nome: 'Lotofácil', concurso: `Concurso ${info.numero} • ${info.data}`, nums: nums.slice(0, 15) };
+}
+
+async function fetchSomatematicaMega() {
+  const html = await fetchTextWithProxies('https://www.somatematica.com.br/megasena.php', (t) => t.includes('Concurso'));
+  const info = parseSomatematicaConcurso(html);
+  if (!info) throw new Error('megasena parse');
+  const table = info.concursoEl.closest('table');
+  const nums = [...(table?.querySelectorAll('td div') || [])]
+    .map((el) => (el.textContent || '').trim())
+    .filter((t) => /^\d{2}$/.test(t));
+  if (nums.length < 6) throw new Error('megasena nums');
+  return { nome: 'Mega-sena', concurso: `Concurso ${info.numero} • ${info.data}`, nums: nums.slice(0, 6) };
+}
+
+async function loadCaixaLoterias() {
+  const [mega, lotofacil] = await Promise.all([
+    fetchCaixaJson('megasena').then((d) => (d && d.listaDezenas ? { nome: 'Mega-sena', concurso: `Concurso ${d.numero} • ${d.dataApuracao}`, nums: d.listaDezenas } : null)).catch(() => fetchSomatematicaMega().catch(() => null)),
+    fetchCaixaJson('lotofacil').then((d) => (d && d.listaDezenas ? { nome: 'Lotofácil', concurso: `Concurso ${d.numero} • ${d.dataApuracao}`, nums: d.listaDezenas } : null)).catch(() => fetchSomatematicaLotofacil().catch(() => null))
+  ]);
+  const items = [mega, lotofacil].filter(Boolean);
+  if (items.length) renderLoteriasData(items);
+}
+
 function renderSnapshot() {
   const d = window.IBAHIA_WIDGETS;
   if (!d) return false;
@@ -1229,10 +1302,12 @@ loadClima();
 loadMoedas();
 loadBolsas();
 loadBicho();
+loadCaixaLoterias();
 loadIbahiaWidgets();
 setInterval(loadClima, 10 * 60 * 1000);
 setInterval(loadMoedas, 60 * 1000);
 setInterval(loadBolsas, 3 * 60 * 1000);
+setInterval(loadCaixaLoterias, 5 * 60 * 1000);
 setInterval(loadIbahiaWidgets, 5 * 60 * 1000);
 setInterval(loadBicho, 5 * 60 * 1000);
 setInterval(tickSchedule, 15000);
