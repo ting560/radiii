@@ -362,12 +362,21 @@ function renderTicker(items) {
   document.body.classList.add('has-ticker');
 }
 
+function sortNews(items) {
+  const seen = new Set();
+  return items
+    .filter((item) => {
+      if (!item.title || !item.link || seen.has(item.link)) return false;
+      seen.add(item.link);
+      return true;
+    })
+    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+}
+
 async function fetchNewsItems() {
-  for (const url of [NEWS_WP_ANGRA, NEWS_WP]) {
-    try {
-      return await fetchWpNews(url);
-    } catch { /* tenta a próxima fonte */ }
-  }
+  const feeds = await Promise.allSettled([fetchWpNews(NEWS_WP), fetchWpNews(NEWS_WP_ANGRA)]);
+  const merged = sortNews(feeds.flatMap((result) => (result.status === 'fulfilled' ? result.value : [])));
+  if (merged.length) return merged;
   try {
     const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS)}&count=12`, { cache: 'no-store' });
     if (res.ok) {
@@ -386,7 +395,10 @@ async function fetchNewsItems() {
   }
 }
 
+let lastNewsLoad = 0;
+
 async function loadNews() {
+  lastNewsLoad = Date.now();
   const items = await fetchNewsItems();
   renderNews(items);
   renderTicker(items);
@@ -629,7 +641,10 @@ loadNews();
 fetchNowPlaying();
 setInterval(fetchNowPlaying, 30000);
 setInterval(updateOnAir, 60000);
-setInterval(loadNews, 10 * 60 * 1000);
+setInterval(loadNews, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastNewsLoad > 2 * 60 * 1000) loadNews();
+});
 
 // --- Widgets iBahia ---
 const IBAHIA_URL = 'https://www.ibahia.com/';

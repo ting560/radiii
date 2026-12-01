@@ -2133,23 +2133,34 @@
         document.body.classList.add('has-ticker');
       }
 
-      fetch(WP, { cache: 'no-store' })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (posts) {
-          render((posts || []).map(function (post) {
-            return {
-              title: plain(post.title && post.title.rendered),
-              link: post.link || '',
-              source: 'Angra dos Reis'
-            };
-          }));
-        })
-        .catch(function () {
-          render([]);
-        });
+      function load() {
+        return fetch(WP, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (posts) {
+            var list = (posts || []).slice().sort(function (a, b) {
+              return new Date(b.date || 0) - new Date(a.date || 0);
+            });
+            render(list.map(function (post) {
+              return {
+                title: plain(post.title && post.title.rendered),
+                link: post.link || '',
+                source: 'Angra dos Reis'
+              };
+            }));
+          })
+          .catch(function () {
+            if (!track.children.length) render([]);
+          });
+      }
+
+      load();
+      setInterval(load, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) load();
+      });
     })();
   </script>
 </body>
