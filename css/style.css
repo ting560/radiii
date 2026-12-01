@@ -942,7 +942,12 @@ button { font: inherit; }
 
   .section { padding: 2rem 0; }
   .news-grid, .hosts-grid, .contact-grid, .stats-row, .footer-grid,
-  .widgets-grid, .loterias-wrap, .news-live-grid { grid-template-columns: 1fr; }
+  .widgets-grid, .loterias-wrap { grid-template-columns: 1fr; }
+  .news-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .news-live-body { padding: .75rem; gap: .45rem; }
+  .news-live-card h3 { font-size: .92rem; line-height: 1.3; }
+  .news-live-card .tag { font-size: .68rem; padding: .2rem .45rem; }
+  .news-live-date { font-size: .74rem; }
   .widget-card-wide { grid-column: span 1; }
   .horoscopo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
