@@ -723,65 +723,129 @@ function roundOr(value, suffix) {
   return Number.isFinite(value) ? `${Math.round(value)}${suffix || ''}` : `--${suffix || ''}`;
 }
 
+const CLIMA_CACHE_KEY = 'positiva-clima-angra-v1';
+
+function renderClima(el, data, stale) {
+  const current = data.current || {};
+  const daily = data.daily || {};
+  const nowInfo = weatherInfo(current.weather_code, current.is_day);
+  const days = (daily.time || []).map((iso, i) => {
+    const date = new Date(`${iso}T12:00:00`);
+    const info = weatherInfo((daily.weather_code || [])[i], 1);
+    return {
+      name: i === 0 ? 'Hoje' : date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
+      icon: info.icon,
+      max: (daily.temperature_2m_max || [])[i],
+      min: (daily.temperature_2m_min || [])[i]
+    };
+  }).filter((d) => Number.isFinite(d.max) && Number.isFinite(d.min));
+  if (!days.length) throw new Error('sem previsão');
+  const low = Math.min(...days.map((d) => d.min));
+  const high = Math.max(...days.map((d) => d.max));
+  const span = Math.max(high - low, 1);
+  const staleNote = stale ? '<p class="section-note" style="margin-top:.6rem">Mostrando última atualização salva.</p>' : '';
+  el.innerHTML = `
+    ${climaCardHead()}
+    <div class="clima-now">
+      <div class="clima-now-icon"><i class="fa-solid ${nowInfo.icon}" aria-hidden="true"></i></div>
+      <div class="clima-now-temp">${roundOr(current.temperature_2m)}<span>°C</span></div>
+      <p class="clima-now-label">${nowInfo.label}</p>
+    </div>
+    <div class="clima-chips">
+      <span><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Sensação ${roundOr(current.apparent_temperature, '°')}</span>
+      <span><i class="fa-solid fa-droplet" aria-hidden="true"></i> ${roundOr(current.relative_humidity_2m, '%')}</span>
+      <span><i class="fa-solid fa-wind" aria-hidden="true"></i> ${roundOr(current.wind_speed_10m, ' km/h')}</span>
+    </div>
+    <div class="clima-days">${days.map((d) => {
+      const left = ((d.min - low) / span) * 100;
+      const width = Math.max(((d.max - d.min) / span) * 100, 10);
+      return `<div class="clima-day">
+        <span class="clima-day-name">${d.name}</span>
+        <i class="fa-solid ${d.icon}" aria-hidden="true"></i>
+        <span class="clima-bar"><i style="left:${left}%;width:${width}%"></i></span>
+        <span class="clima-day-max">${roundOr(d.max, '°')}</span>
+        <span class="clima-day-min">${roundOr(d.min, '°')}</span>
+      </div>`;
+    }).join('')}</div>
+    ${staleNote}
+  `;
+}
+
+async function fetchClimaData() {
+  const params = new URLSearchParams({
+    latitude: ANGRA_COORDS.lat,
+    longitude: ANGRA_COORDS.lon,
+    current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m',
+    daily: 'weather_code,temperature_2m_max,temperature_2m_min',
+    timezone: 'America/Sao_Paulo',
+    forecast_days: '6'
+  });
+  const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (attempt === 1) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+  }
+  throw new Error('Falha ao carregar clima');
+}
+
+function normalizeWttr(data) {
+  const current = (data.current_condition && data.current_condition[0]) || {};
+  const rawHour = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false }));
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const isDay = hour >= 6 && hour < 18 ? 1 : 0;
+  const daily = Array.isArray(data.weather) ? data.weather : [];
+  return {
+    current: {
+      temperature_2m: Number(current.temp_C),
+      relative_humidity_2m: Number(current.humidity),
+      apparent_temperature: Number(current.FeelsLikeC),
+      is_day: isDay,
+      weather_code: Number(current.weatherCode),
+      wind_speed_10m: Number(current.windspeedKmph)
+    },
+    daily: {
+      time: daily.map((d) => d.date),
+      weather_code: daily.map((d) => Number((d.hourly && d.hourly[4] && d.hourly[4].weatherCode) || 0)),
+      temperature_2m_max: daily.map((d) => Number(d.maxtempC)),
+      temperature_2m_min: daily.map((d) => Number(d.mintempC))
+    }
+  };
+}
+
+async function fetchClimaWttr() {
+  const res = await fetch('https://wttr.in/Angra+dos+Reis?format=j1', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return normalizeWttr(await res.json());
+}
+
 async function loadClima() {
   const el = document.getElementById('widgetClima');
   if (!el) return;
   try {
-    const params = new URLSearchParams({
-      latitude: ANGRA_COORDS.lat,
-      longitude: ANGRA_COORDS.lon,
-      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min',
-      timezone: 'America/Sao_Paulo',
-      forecast_days: '6'
-    });
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const current = data.current || {};
-    const daily = data.daily || {};
-    const nowInfo = weatherInfo(current.weather_code, current.is_day);
-    const days = (daily.time || []).map((iso, i) => {
-      const date = new Date(`${iso}T12:00:00`);
-      const info = weatherInfo((daily.weather_code || [])[i], 1);
-      return {
-        name: i === 0 ? 'Hoje' : date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
-        icon: info.icon,
-        max: (daily.temperature_2m_max || [])[i],
-        min: (daily.temperature_2m_min || [])[i]
-      };
-    }).filter((d) => Number.isFinite(d.max) && Number.isFinite(d.min));
-    if (!days.length) throw new Error('sem previsão');
-    const low = Math.min(...days.map((d) => d.min));
-    const high = Math.max(...days.map((d) => d.max));
-    const span = Math.max(high - low, 1);
-    el.innerHTML = `
-      ${climaCardHead()}
-      <div class="clima-now">
-        <div class="clima-now-icon"><i class="fa-solid ${nowInfo.icon}" aria-hidden="true"></i></div>
-        <div class="clima-now-temp">${roundOr(current.temperature_2m)}<span>°C</span></div>
-        <p class="clima-now-label">${nowInfo.label}</p>
-      </div>
-      <div class="clima-chips">
-        <span><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Sensação ${roundOr(current.apparent_temperature, '°')}</span>
-        <span><i class="fa-solid fa-droplet" aria-hidden="true"></i> ${roundOr(current.relative_humidity_2m, '%')}</span>
-        <span><i class="fa-solid fa-wind" aria-hidden="true"></i> ${roundOr(current.wind_speed_10m, ' km/h')}</span>
-      </div>
-      <div class="clima-days">${days.map((d) => {
-        const left = ((d.min - low) / span) * 100;
-        const width = Math.max(((d.max - d.min) / span) * 100, 10);
-        return `<div class="clima-day">
-          <span class="clima-day-name">${d.name}</span>
-          <i class="fa-solid ${d.icon}" aria-hidden="true"></i>
-          <span class="clima-bar"><i style="left:${left}%;width:${width}%"></i></span>
-          <span class="clima-day-max">${roundOr(d.max, '°')}</span>
-          <span class="clima-day-min">${roundOr(d.min, '°')}</span>
-        </div>`;
-      }).join('')}</div>
-    `;
-  } catch {
-    el.innerHTML = `${climaCardHead()}<div class="widget-loading">Não foi possível carregar o clima de Angra agora.</div>`;
-  }
+    const data = await fetchClimaData();
+    renderClima(el, data, false);
+    try { localStorage.setItem(CLIMA_CACHE_KEY, JSON.stringify(data)); } catch { /* storage indisponível */ }
+    return;
+  } catch { /* tenta fallback */ }
+
+  try {
+    const data = await fetchClimaWttr();
+    renderClima(el, data, false);
+    try { localStorage.setItem(CLIMA_CACHE_KEY, JSON.stringify(data)); } catch { /* storage indisponível */ }
+    return;
+  } catch { /* tenta cache */ }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CLIMA_CACHE_KEY) || 'null');
+    if (cached) { renderClima(el, cached, true); return; }
+  } catch { /* cache inválido */ }
+  el.innerHTML = `${climaCardHead()}<div class="widget-loading">Não foi possível carregar o clima de Angra agora. Tente novamente em instantes.</div>`;
 }
 
 /* --- Mercado: câmbio, Bitcoin, bolsas e FIIs --- */
