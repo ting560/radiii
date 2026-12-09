@@ -17,6 +17,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
+  <meta name="google-adsense-account" content="ca-pub-3462701549865118">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rádio Positiva FM 95,1">
@@ -43,6 +44,10 @@
   <link rel="preconnect" href="https://api.open-meteo.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+
+  <!-- AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3462701549865118"
+    crossorigin="anonymous"></script>
 
   <script type="application/ld+json">
   {
@@ -783,6 +788,35 @@
       font-weight: 600;
     }
 
+    /* anúncio */
+    .ad-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      max-height: 140px;
+      overflow: hidden;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .ad-slot ins {
+      display: block;
+      width: 100%;
+      min-height: 60px;
+    }
+
+    .ad-slot-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
     /* patrocinadores */
     .sponsors {
       display: grid;
@@ -1009,7 +1043,7 @@
       }
 
       .side {
-        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
         align-content: stretch;
         gap: clamp(12px, 1.8vh, 20px);
       }
@@ -1050,6 +1084,11 @@
       .weather-meta {
         font-size: .84rem;
         gap: 3px;
+      }
+
+      .ad-slot {
+        min-height: 100px;
+        max-height: 160px;
       }
 
       /* patrocinadores ocupam a altura livre da coluna */
@@ -1164,6 +1203,11 @@
 
       .social a {
         height: 44px;
+      }
+
+      .ad-slot {
+        min-height: 70px;
+        max-height: 100px;
       }
     }
 
@@ -1285,6 +1329,12 @@
 
       .weather-meta {
         font-size: .7rem;
+      }
+
+      .ad-slot {
+        min-height: 50px;
+        max-height: 70px;
+        padding: 2px;
       }
 
       .sponsor {
@@ -1617,6 +1667,17 @@
             <span id="climaRange">mínima e máxima de hoje</span>
           </span>
         </div>
+      </section>
+
+      <!-- Anúncio AdSense -->
+      <section class="card panel ad-slot" aria-label="Publicidade">
+        <span class="ad-slot-label">Publicidade</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3462701549865118"
+             data-ad-slot="SEU_SLOT_ID"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
       </section>
 
       <section class="card panel panel-sponsors" aria-labelledby="patro-titulo">
@@ -2157,10 +2218,20 @@
       }
 
       load();
-      setInterval(load, 5 * 60 * 1000);
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) load();
-      });
+      setInterval(load, 300000);
+    })();
+  </script>
+
+  <!-- AdSense push -->
+  <script>
+    (function () {
+      function pushAds() {
+        try {
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) { /* bloqueador de anúncios */ }
+      }
+      if (document.readyState === 'complete') pushAds();
+      else window.addEventListener('load', pushAds);
     })();
   </script>
 </body>
