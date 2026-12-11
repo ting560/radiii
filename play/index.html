@@ -1527,6 +1527,35 @@
       padding: 0;
     }
 
+    /* ---------- texto curto de contexto ---------- */
+    .page-note {
+      position: relative;
+      z-index: 1;
+      width: min(720px, 100%);
+      margin: clamp(14px, 2.4vh, 26px) auto 0;
+      padding: 0 clamp(10px, 2vw, 18px);
+      color: #9fb0c6;
+      font-size: .86rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .page-note h2 {
+      margin: 0 0 .4rem;
+      color: #e6eefb;
+      font-size: .96rem;
+      font-weight: 700;
+    }
+
+    .page-note p {
+      margin: 0 0 .4rem;
+    }
+
+    .page-note a {
+      color: #8bb8f8;
+      font-weight: 600;
+    }
+
     .ads-holder ins,
     .ads-holder .google-auto-placed {
       display: block;
@@ -1723,6 +1752,13 @@
             </section>
         </aside>
     </div>
+
+    <section class="page-note" aria-label="Sobre a rádio">
+        <h2>Rádio Positiva FM 95,1 — Angra dos Reis</h2>
+        <p>A Positiva FM transmite 24 horas por dia da Costa Verde. Ouça ao vivo no navegador, veja a programação
+            e os patrocinadores, sem instalar nada.</p>
+        <p><a href="../index.html">Notícias de Angra dos Reis e programação no portal</a></p>
+    </section>
 
     <!-- Publicidade no fim da página. Para um bloco fixo, cole aqui o código do anúncio do AdSense. -->
   <div class="ads-holder" id="adsHolder" aria-label="Publicidade"></div>
