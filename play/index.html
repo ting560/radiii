@@ -10,6 +10,7 @@
     <link rel="canonical" href="https://radiopositivafm.com.br/play/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#070d18">
+    <meta name="google-adsense-account" content="ca-pub-3462701549865118">
     <meta name="color-scheme" content="dark">
     <meta name="application-name" content="Positiva FM">
     <meta name="apple-mobile-web-app-title" content="Positiva FM">
@@ -44,7 +45,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <script type="application/ld+json">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3462701549865118"
+    crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -1504,11 +1508,33 @@
                 animation: none;
             }
 
-            .news-ticker-viewport {
-                overflow-x: auto;
-            }
-        }
-    </style>
+                  .news-ticker-viewport {
+        overflow-x: auto;
+      }
+    }
+
+    /* ---------- anúncios (fim da página) ---------- */
+    .ads-holder {
+      position: relative;
+      z-index: 1;
+      width: min(970px, 100%);
+      margin: clamp(10px, 1.6vh, 18px) auto 0;
+      padding: 0 clamp(8px, 1.6vw, 18px);
+    }
+
+    .ads-holder:empty {
+      margin: 0;
+      padding: 0;
+    }
+
+    .ads-holder ins,
+    .ads-holder .google-auto-placed {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+  </style>
 </head>
 
 <body>
@@ -1698,7 +1724,10 @@
         </aside>
     </div>
 
-    <h2 class="sr-only">Ouça a Rádio Positiva FM 95,1 ao vivo, sem instalar nada</h2>
+    <!-- Publicidade no fim da página. Para um bloco fixo, cole aqui o código do anúncio do AdSense. -->
+  <div class="ads-holder" id="adsHolder" aria-label="Publicidade"></div>
+
+  <h2 class="sr-only">Ouça a Rádio Positiva FM 95,1 ao vivo, sem instalar nada</h2>
     <p class="sr-only">Player online da Rádio Positiva FM 95,1 de Angra dos Reis. Abre direto no navegador do celular ou
         do
         computador, sem cadastro, aplicativo ou login. Também dá para adicionar à tela inicial e usar como app.</p>
