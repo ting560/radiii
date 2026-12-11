@@ -846,13 +846,13 @@ button { font: inherit; }
    -------------------------------------------------------------------------- */
 .partners-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 .partner-card {
-  border-radius: var(--radius); padding: 1.1rem 1rem;
-  display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center;
+  border-radius: var(--radius); padding: 1.35rem 1rem 1.2rem;
+  display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center;
   transition: transform .3s cubic-bezier(.2, .7, .3, 1), box-shadow .3s ease, border-color .3s ease;
 }
 .partner-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--brand-line); }
 .partner-card img {
-  width: 88px; height: 88px; object-fit: contain;
+  width: 108px; height: 108px; object-fit: contain;
   filter: grayscale(1); opacity: .8;
   transition: filter .35s ease, opacity .35s ease, transform .35s ease;
 }
