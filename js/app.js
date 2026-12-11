@@ -10,82 +10,80 @@ const NEWS_PORTAL = 'https://costazul.fm/';
 const schedule = {
   'Segunda': [
     { programa: 'Manhã Positiva', apresentador: 'Viny Gomes', inicio: '06:00', fim: '08:00' },
-    { programa: 'Bom Dia, Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '10:00' },
+    { programa: 'Bom Dia, Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '10:00' },
     { programa: 'Painel de Controle', apresentador: 'Cristiano Ferreira', inicio: '10:00', fim: '12:00' },
     { programa: 'Seleção Brasil', apresentador: 'Cristiano Ferreira', inicio: '12:00', fim: '13:00' },
-    { programa: 'Rádio Controle', apresentador: 'Gilson Silva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Programa Du Faria', apresentador: 'Flávio Faria', inicio: '15:00', fim: '18:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Viny Gomes', inicio: '18:00', fim: '20:00' },
-    { programa: 'Sacolejo', apresentador: 'Zareta Jr', inicio: '20:00', fim: '22:00' },
-    { programa: 'Estação Dez', apresentador: 'Zareta Jr', inicio: '22:00', fim: '00:00' }
+    { programa: 'Sapecando no Forró', apresentador: 'Zah Jr', inicio: '13:00', fim: '15:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '19:00', fim: '23:00' },
+    { programa: 'Estação 10', apresentador: 'Zareta', inicio: '23:00', fim: '01:00' }
   ],
   'Terça': [
     { programa: 'Manhã Positiva', apresentador: 'Viny Gomes', inicio: '06:00', fim: '08:00' },
-    { programa: 'Bom Dia, Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '10:00' },
+    { programa: 'Bom Dia, Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '10:00' },
     { programa: 'Painel de Controle', apresentador: 'Cristiano Ferreira', inicio: '10:00', fim: '12:00' },
     { programa: 'Seleção Brasil', apresentador: 'Cristiano Ferreira', inicio: '12:00', fim: '13:00' },
-    { programa: 'Rádio Controle', apresentador: 'Gilson Silva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Programa Du Faria', apresentador: 'Flávio Faria', inicio: '15:00', fim: '18:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Viny Gomes', inicio: '18:00', fim: '20:00' },
-    { programa: 'Sacolejo', apresentador: 'Zareta Jr', inicio: '20:00', fim: '22:00' },
-    { programa: 'Estação Dez', apresentador: 'Zareta Jr', inicio: '22:00', fim: '00:00' }
+    { programa: 'Sapecando no Forró', apresentador: 'Zah Jr', inicio: '13:00', fim: '15:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '19:00', fim: '23:00' },
+    { programa: 'Estação 10', apresentador: 'Zareta', inicio: '23:00', fim: '01:00' }
   ],
   'Quarta': [
     { programa: 'Manhã Positiva', apresentador: 'Viny Gomes', inicio: '06:00', fim: '08:00' },
-    { programa: 'Bom Dia, Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '10:00' },
+    { programa: 'Bom Dia, Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '10:00' },
     { programa: 'Painel de Controle', apresentador: 'Cristiano Ferreira', inicio: '10:00', fim: '12:00' },
     { programa: 'Seleção Brasil', apresentador: 'Cristiano Ferreira', inicio: '12:00', fim: '13:00' },
-    { programa: 'Rádio Controle', apresentador: 'Gilson Silva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Programa Du Faria', apresentador: 'Flávio Faria', inicio: '15:00', fim: '18:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Viny Gomes', inicio: '18:00', fim: '20:00' },
-    { programa: 'Sacolejo', apresentador: 'Zareta Jr', inicio: '20:00', fim: '22:00' },
-    { programa: 'Estação Dez', apresentador: 'Zareta Jr', inicio: '22:00', fim: '00:00' }
+    { programa: 'Sapecando no Forró', apresentador: 'Zah Jr', inicio: '13:00', fim: '15:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '19:00', fim: '23:00' },
+    { programa: 'Estação 10', apresentador: 'Zareta', inicio: '23:00', fim: '01:00' }
   ],
   'Quinta': [
     { programa: 'Manhã Positiva', apresentador: 'Viny Gomes', inicio: '06:00', fim: '08:00' },
-    { programa: 'Bom Dia, Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '10:00' },
+    { programa: 'Bom Dia, Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '10:00' },
     { programa: 'Painel de Controle', apresentador: 'Cristiano Ferreira', inicio: '10:00', fim: '12:00' },
     { programa: 'Seleção Brasil', apresentador: 'Cristiano Ferreira', inicio: '12:00', fim: '13:00' },
-    { programa: 'Rádio Controle', apresentador: 'Gilson Silva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Programa Du Faria', apresentador: 'Flávio Faria', inicio: '15:00', fim: '18:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Viny Gomes', inicio: '18:00', fim: '20:00' },
-    { programa: 'Sacolejo', apresentador: 'Zareta Jr', inicio: '20:00', fim: '22:00' },
-    { programa: 'Estação Dez', apresentador: 'Zareta Jr', inicio: '22:00', fim: '00:00' }
+    { programa: 'Sapecando no Forró', apresentador: 'Zah Jr', inicio: '13:00', fim: '15:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '19:00', fim: '23:00' },
+    { programa: 'Estação 10', apresentador: 'Zareta', inicio: '23:00', fim: '01:00' }
   ],
   'Sexta': [
     { programa: 'Manhã Positiva', apresentador: 'Viny Gomes', inicio: '06:00', fim: '08:00' },
-    { programa: 'Bom Dia, Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '10:00' },
+    { programa: 'Bom Dia, Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '10:00' },
     { programa: 'Painel de Controle', apresentador: 'Cristiano Ferreira', inicio: '10:00', fim: '12:00' },
     { programa: 'Seleção Brasil', apresentador: 'Cristiano Ferreira', inicio: '12:00', fim: '13:00' },
-    { programa: 'Rádio Controle', apresentador: 'Gilson Silva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Programa Du Faria', apresentador: 'Flávio Faria', inicio: '15:00', fim: '18:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Viny Gomes', inicio: '18:00', fim: '20:00' },
-    { programa: 'Versões ao Vivo', apresentador: 'Zareta', inicio: '20:00', fim: '22:00' }
+    { programa: 'Sapecando no Forró', apresentador: 'Zah Jr', inicio: '13:00', fim: '15:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'É Tudo Positiva', apresentador: 'Zah Jr', inicio: '19:00', fim: '21:00' },
+    { programa: 'Versões ao Vivo', apresentador: 'Zareta', inicio: '21:00', fim: '23:00' }
   ],
   'Sábado': [
-    { programa: 'Sertão na Cidade', apresentador: 'Zareta', inicio: '05:30', fim: '08:00' },
-    { programa: 'Especial Roberto Carlos', apresentador: 'Viny Gomes', inicio: '08:00', fim: '09:00' },
-    { programa: 'Sabadão Show', apresentador: 'Marco Aurélio', inicio: '09:00', fim: '12:00' },
-    { programa: 'Programação Normal', apresentador: 'Equipe Positiva', inicio: '13:00', fim: '18:00' },
-    { programa: 'Versões ao Vivo', apresentador: 'Zareta', inicio: '18:00', fim: '20:00' },
-    { programa: 'Folia Positiva', apresentador: 'Zareta', inicio: '20:00', fim: '22:00' }
+    { programa: 'É Tudo Positiva!', apresentador: 'Marco Aurélio', inicio: '00:00', fim: '09:00' },
+    { programa: 'Sabadão Positiva', apresentador: 'Zah Jr', inicio: '09:00', fim: '12:00' },
+    { programa: 'Tarde Total', apresentador: 'Equipe Positiva', inicio: '14:00', fim: '16:00' },
+    { programa: 'Energia Positiva', apresentador: 'Equipe Positiva', inicio: '16:00', fim: '18:00' },
+    { programa: 'Folia Positiva', apresentador: 'Zah Jr', inicio: '19:00', fim: '21:00' },
+    { programa: 'Sabadão Positiva!', apresentador: 'Zareta', inicio: '21:00', fim: '23:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '23:00', fim: '00:00' }
   ],
   'Domingo': [
-    { programa: 'Seleção Brasil', apresentador: 'ZARETA', inicio: '06:00', fim: '08:00' },
-    { programa: 'Clube do Choro Positiva', apresentador: 'ZARETA', inicio: '08:00', fim: '09:00' },
-    { programa: 'Sacolejo', apresentador: 'ZARETA', inicio: '09:00', fim: '13:00' },
-    { programa: 'Batidão', apresentador: 'Equipe Positiva', inicio: '13:00', fim: '15:00' },
-    { programa: 'Paradão Sertanejo', apresentador: 'Equipe Positiva', inicio: '15:00', fim: '17:00' },
-    { programa: 'Rock Overdrive', apresentador: 'Zareta Jr', inicio: '17:00', fim: '19:00' },
-    { programa: 'Clube do Choro Positiva', apresentador: 'ZARETA', inicio: '19:00', fim: '21:00' },
-    { programa: 'Programação Normal', apresentador: 'Equipe Positiva', inicio: '21:00', fim: '23:55' }
+    { programa: 'É Tudo Positiva!', apresentador: 'Marco Aurélio', inicio: '00:00', fim: '06:00' },
+    { programa: 'Seleção Brasil', apresentador: 'Zareta', inicio: '06:00', fim: '08:00' },
+    { programa: 'Clube do Choro Positiva', apresentador: 'Zareta', inicio: '08:00', fim: '09:00' },
+    { programa: 'Sacolejo', apresentador: 'Zareta', inicio: '09:00', fim: '13:00' },
+    { programa: 'Batidão Positiva', apresentador: 'Zareta', inicio: '13:00', fim: '15:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zah Jr', inicio: '15:00', fim: '17:00' },
+    { programa: 'Rock Overdrive', apresentador: 'Zareta', inicio: '17:00', fim: '19:00' },
+    { programa: 'Clube do Choro Positiva', apresentador: 'Zareta', inicio: '19:00', fim: '21:00' },
+    { programa: 'É Tudo Positiva!', apresentador: 'Zareta', inicio: '21:00', fim: '00:00' }
   ]
 };
 
 const hosts = [
   {
     nome: 'Viny Gomes',
-    programas: ['Manhã Positiva', 'Paradão Sertanejo'],
+    programas: ['Manhã Positiva'],
     bio: 'Abre o dia com música, informação e a energia de quem acorda com a Positiva.',
     foto: 'assets/viny.png'
   },
