@@ -592,57 +592,6 @@
             opacity: .85;
         }
 
-        /* ---------- dormir ---------- */
-        .sleep {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .sleep-label {
-            font-size: .64rem;
-            font-weight: 800;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .chip {
-            border: 1px solid var(--line);
-            background: var(--surface-2);
-            color: #c3d5ee;
-            font-family: inherit;
-            font-size: .72rem;
-            font-weight: 700;
-            padding: 4px 9px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: background .18s ease, border-color .18s ease, color .18s ease;
-        }
-
-        .chip:hover {
-            background: rgba(255, 255, 255, .1);
-            color: #fff;
-        }
-
-        .chip[aria-pressed="true"] {
-            background: var(--brand-soft);
-            border-color: rgba(74, 144, 255, .6);
-            color: #cfe2ff;
-        }
-
-        .sleep-status {
-            flex: 1 1 100%;
-            font-size: .72rem;
-            font-weight: 600;
-            color: #86efac;
-        }
-
-        .sleep-status:empty {
-            display: none;
-        }
-
         /* ---------- ações ---------- */
         .actions {
             display: flex;
@@ -1003,11 +952,6 @@
                 font-size: .8rem;
             }
 
-            .chip {
-                font-size: .76rem;
-                padding: 5px 11px;
-            }
-
             .action {
                 min-height: 40px;
                 font-size: .82rem;
@@ -1143,11 +1087,6 @@
                 padding-top: 6px;
             }
 
-            .chip {
-                font-size: .7rem;
-                padding: 3px 9px;
-            }
-
             .action {
                 min-height: 32px;
                 font-size: .76rem;
@@ -1248,15 +1187,6 @@
             .status,
             .listeners {
                 font-size: .7rem;
-            }
-
-            .sleep {
-                gap: 5px;
-            }
-
-            .chip {
-                font-size: .66rem;
-                padding: 3px 7px;
             }
 
             .action {
@@ -1630,15 +1560,6 @@
                 </span>
             </div>
 
-            <div class="sleep">
-                <span class="sleep-label">Dormir</span>
-                <button class="chip" type="button" data-min="15" aria-pressed="false">15 min</button>
-                <button class="chip" type="button" data-min="30" aria-pressed="false">30 min</button>
-                <button class="chip" type="button" data-min="60" aria-pressed="false">60 min</button>
-                <button class="chip" type="button" data-min="0" aria-pressed="true">Desligado</button>
-                <span class="sleep-status" id="sleepStatus" role="status" aria-live="polite"></span>
-            </div>
-
             <div class="actions">
                 <button class="action" id="share" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1816,15 +1737,12 @@
             var trackEl = document.getElementById('track');
             var artistEl = document.getElementById('artist');
             var listenersEl = document.getElementById('listeners');
-            var sleepStatus = document.getElementById('sleepStatus');
-            var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
             var toastEl = document.getElementById('toast');
 
             audio.preload = 'none';
             audio.volume = 0.75;
 
             var wantsPlay = false;
-            var sleepTimer = null;
             var toastTimer = null;
 
             function setStatus(text) {
@@ -1929,50 +1847,6 @@
                 muteBtn.setAttribute('aria-label', audio.muted ? 'Ativar som' : 'Silenciar');
                 app.classList.toggle('is-muted', audio.muted);
                 toast(audio.muted ? 'Som silenciado' : 'Som ativado');
-            });
-
-            /* ---------- dormir ---------- */
-            function clearSleep() {
-                if (sleepTimer) {
-                    clearInterval(sleepTimer);
-                    sleepTimer = null;
-                }
-                sleepStatus.textContent = '';
-            }
-
-            function markChip(minutes) {
-                chips.forEach(function (chip) {
-                    chip.setAttribute('aria-pressed', Number(chip.dataset.min) === minutes ? 'true' : 'false');
-                });
-            }
-
-            function startSleep(minutes) {
-                clearSleep();
-                markChip(minutes);
-                if (!minutes) return;
-                var end = Date.now() + minutes * 60000;
-                sleepTimer = setInterval(function () {
-                    var left = end - Date.now();
-                    if (left <= 0) {
-                        clearSleep();
-                        markChip(0);
-                        wantsPlay = false;
-                        stopStream();
-                        toast('Rádio pausada pelo timer');
-                        return;
-                    }
-                    var total = Math.floor(left / 1000);
-                    var mm = Math.floor(total / 60);
-                    var ss = total % 60;
-                    sleepStatus.textContent = 'Desliga em ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-                }, 1000);
-            }
-
-            chips.forEach(function (chip) {
-                chip.addEventListener('click', function () {
-                    startSleep(Number(chip.dataset.min) || 0);
-                    if (!Number(chip.dataset.min)) toast('Timer desligado');
-                });
             });
 
             /* ---------- toast e compartilhar ---------- */
